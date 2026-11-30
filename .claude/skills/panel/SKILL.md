@@ -8,12 +8,14 @@ argument-hint: "[nombre del restaurante]"
 
 El panel es la herramienta con la que el restaurante trabaja en pleno servicio. Tiene que ser **igual de bonito que la web**, pero a su manera: se entiende de un vistazo, responde al instante y no hace esperar a nadie.
 
-La web y el panel de cada restaurante viven en su carpeta del Escritorio (ver el agente `/web`). El panel actual está en:
-- `public/panel.html`;
-- `public/css/panel.css`;
-- `public/js/panel.js`.
+La web y el panel de cada restaurante viven en su carpeta del Escritorio (ver el agente `/web`). El panel de referencia es el de Club Getares, terminado el 30/11/2026 a partir de los bocetos aprobados:
+- una página por pantalla en `public/panel/` (`hoy.html`, `mesas.html`, `calendario.html`, `ajustes.html`), servidas en `/panel`, `/panel/mesas`, `/panel/calendario` y `/panel/ajustes`;
+- lo común (acceso, barra de secciones, avisos, confirmación, reserva por teléfono, filas de reserva) en `public/js/panel/core.js`, y cada pantalla en su propio JS;
+- estilos: `public/css/panel.css` (tokens, Hoy y lo común) y uno por pantalla (`panel-mesas.css`, `panel-calendario.css`, `panel-ajustes.css`);
+- mesas en la base de datos (`migrations/002_mesas.sql`): mesas, qué reserva va en cada una, cuenta pedida y salida;
+- `scripts/demo.js` crea una base de demostración aparte (`data/demo.db`) para enseñarlo con datos de ejemplo sin tocar la real.
 
-Su API está en `server/app.js` (`/api/admin/...`) y las reglas de reserva en `server/reservations.js`.
+Su API está en `server/app.js` (`/api/admin/...`: `reservations`, `month`, `floor`, `tables`, `walkin`, `closures`, `settings`, `messages/preview`) y las reglas de reserva en `server/reservations.js`. Para otro restaurante, se parte de este panel y se cambia la identidad.
 
 ## Qué tiene que hacer el panel (en este orden)
 
