@@ -36,6 +36,7 @@ import {
 import { whatsappConversationUrl } from "@/lib/reviews/review-customers";
 import { useAgencyOverview } from "./useAgencyOverview";
 import { RestaurantLinks } from "./RestaurantHub";
+import { NEW_TALGO_RESTAURANT_ID } from "@/app/white-label/brands";
 
 const integer = new Intl.NumberFormat("es-ES");
 const euros = new Intl.NumberFormat("es-ES", {
@@ -752,6 +753,12 @@ export function RestaurantWorkspace({
   const restaurant = data?.restaurants.find((row) => row.id === restaurantId);
   const open = (href: string, panel?: boolean) => {
     if (panel) setActiveRestaurant(restaurantId);
+    if (panel && restaurantId === NEW_TALGO_RESTAURANT_ID) {
+      // New Talgo uses its personalized panel. A full same-origin navigation
+      // keeps the selection in sessionStorage (same as EnterRestaurantButton).
+      window.location.assign("/panel-personalizado");
+      return;
+    }
     router.push(href);
   };
   return (
