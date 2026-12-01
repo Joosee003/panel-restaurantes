@@ -1340,3 +1340,212 @@ html.dark .agency-card-insight.warning > span,
 html.dark .agency-insight.warning > svg {
   color: #fdba74;
 }
+
+/* ---------- Tus restaurantes (lista + ficha) ---------- */
+.hub-dot { color: var(--agency-brand); }
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 22px;
+}
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--agency-card);
+  border: 1px solid var(--agency-line);
+  border-radius: 20px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+  animation: hub-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hub-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -18px rgb(15 23 42 / 30%);
+}
+.hub-card:focus-visible { outline: 3px solid var(--agency-brand); outline-offset: 3px; }
+.hub-card-cover {
+  position: relative;
+  height: 96px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 20px 14px;
+}
+.hub-card-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 0%, rgb(255 255 255 / 35%), transparent 55%);
+}
+.hub-initials {
+  position: relative;
+  z-index: 1;
+  width: 54px;
+  height: 54px;
+  margin-bottom: -40px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--agency-ink);
+  background: var(--agency-card);
+  border: 3px solid var(--agency-card);
+  box-shadow: 0 8px 20px -8px rgb(15 23 42 / 35%);
+}
+.hub-status {
+  position: relative;
+  z-index: 1;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 92%);
+  color: #166534;
+}
+.hub-status.warning { color: #b45309; }
+.hub-status.demo { color: #475569; }
+.hub-card-body { padding: 30px 20px 18px; display: flex; flex-direction: column; gap: 14px; }
+.hub-card-body h2 { font-size: 20px; font-weight: 750; margin: 0; letter-spacing: -0.01em; }
+.hub-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hub-chips span {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px dashed var(--agency-line);
+  color: var(--agency-muted);
+}
+.hub-chips span.on {
+  border-style: solid;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--agency-brand) 12%, transparent);
+  color: var(--agency-brand);
+}
+.hub-card-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hub-card-numbers div { display: flex; flex-direction: column; gap: 2px; }
+.hub-card-numbers strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.hub-card-numbers strong svg { color: #f59e0b; fill: #f59e0b; }
+.hub-card-numbers span { font-size: 11px; color: var(--agency-muted); }
+.hub-spark { width: 100%; height: 56px; display: block; }
+.hub-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--agency-brand);
+}
+.hub-card:hover .hub-open svg { transform: translate(2px, -2px); }
+.hub-open svg { transition: transform 0.2s ease; }
+
+.hub-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.hub-strip button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px dashed var(--agency-line);
+  background: var(--agency-card);
+  color: var(--agency-muted);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.hub-strip button:hover { transform: translateY(-2px); border-color: var(--agency-brand); }
+.hub-strip button.on { border-style: solid; color: var(--agency-ink); }
+.hub-strip-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--agency-soft);
+}
+.hub-strip button.on .hub-strip-icon {
+  background: color-mix(in srgb, var(--agency-brand) 14%, transparent);
+  color: var(--agency-brand);
+}
+.hub-strip strong { display: block; font-size: 14px; }
+.hub-strip small { font-size: 11px; color: var(--agency-muted); }
+
+.hub-pending { display: flex; flex-direction: column; gap: 22px; }
+.hub-pending-head { display: flex; gap: 16px; align-items: flex-start; }
+.hub-pending-head h2 { margin: 8px 0 4px; font-size: 22px; }
+.hub-pending-head p { max-width: 60ch; }
+.hub-pending-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--agency-brand);
+  background: color-mix(in srgb, var(--agency-brand) 12%, transparent);
+}
+.hub-pending-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hub-pending-metrics div {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px dashed var(--agency-line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hub-pending-metrics span { font-size: 12px; color: var(--agency-muted); }
+.hub-pending-metrics strong { font-size: 28px; color: var(--agency-line); }
+.hub-pending-chart {
+  position: relative;
+  height: 160px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--agency-soft);
+  overflow: hidden;
+}
+.hub-pending-chart i {
+  flex: 1;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--agency-line);
+  opacity: 0.7;
+}
+.hub-pending-chart span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--agency-muted);
+  backdrop-filter: blur(3px);
+}
+@keyframes hub-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 760px) {
+  .hub-grid { grid-template-columns: 1fr; }
+  .hub-strip, .hub-pending-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-card, .hub-card:hover, .hub-strip button:hover { animation: none; transform: none; }
+}

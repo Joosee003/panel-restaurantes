@@ -35,6 +35,7 @@ import {
 } from "@/lib/admin/overview";
 import { whatsappConversationUrl } from "@/lib/reviews/review-customers";
 import { useAgencyOverview } from "./useAgencyOverview";
+import { ChannelStrip, PendingChannel } from "./RestaurantHub";
 
 const integer = new Intl.NumberFormat("es-ES");
 const euros = new Intl.NumberFormat("es-ES", {
@@ -453,7 +454,7 @@ export function AgencyDashboard({
       <div className="agency-page-heading">
         <div>
           <span className="agency-eyebrow">
-            {directory ? "Restaurantes" : "Centro de control"}
+            {directory ? "Restaurantes" : "Todos juntos"}
           </span>
           <h1>
             {directory
@@ -792,7 +793,7 @@ export function RestaurantDetail({
   open: (href: string, panel?: boolean) => void;
   reload: () => void;
 }) {
-  const [tab, setTab] = useState("results");
+  const [tab, setTab] = useState("resumen");
   const chat = whatsappConversationUrl(restaurant.phone);
   const attendance = restaurant.attendance;
   return (
@@ -841,7 +842,11 @@ export function RestaurantDetail({
         <fieldset className="agency-segments">
           <legend className="sr-only">Vista del restaurante</legend>
           {[
-            ["results", "Resultados"],
+            ["resumen", "Resumen"],
+            ["web", "Web"],
+            ["seo", "SEO local"],
+            ["reservas", "Reservas"],
+            ["opiniones", "Opiniones"],
             ["setup", "Puesta en marcha"],
           ].map(([key, label]) => (
             <button
@@ -865,8 +870,9 @@ export function RestaurantDetail({
           </button>
         </div>
       </div>
-      {tab === "results" ? (
+      {tab === "resumen" && (
         <>
+          <ChannelStrip restaurant={restaurant} onSelect={setTab} />
           <div className="agency-stats">
             <MetricCard
               label="Reservas"
@@ -943,8 +949,33 @@ export function RestaurantDetail({
               </div>
             </section>
           </div>
+        </>
+      )}
+      {tab === "web" && <PendingChannel kind="web" />}
+      {tab === "seo" && <PendingChannel kind="seo" />}
+      {tab === "reservas" &&
+        !restaurant.features.bookings &&
+        !restaurant.features.orders && (
+          <div className="agency-empty">
+            <h2>Reservas no contratadas</h2>
+            <p>Este restaurante no tiene activado el servicio de reservas.</p>
+          </div>
+        )}
+      {tab === "opiniones" &&
+        !restaurant.features.reviews &&
+        !restaurant.features.opinions && (
+          <div className="agency-empty">
+            <h2>Opiniones no contratadas</h2>
+            <p>Este restaurante no tiene activadas las opiniones ni las reseñas.</p>
+          </div>
+        )}
+      {(tab === "reservas" || tab === "opiniones") && (
+        <>
+          {tab === "reservas" && restaurant.features.bookings && (
+            <ActivityChart restaurants={[restaurant]} days={days} />
+          )}
           <div className="agency-detail-grid">
-            {restaurant.features.bookings && (
+            {tab === "reservas" && restaurant.features.bookings && (
               <section className="agency-card">
                 <h2>Qué pasó con las reservas</h2>
                 <p className="agency-muted">
@@ -971,7 +1002,7 @@ export function RestaurantDetail({
                 )}
               </section>
             )}
-            {restaurant.features.reviews && (
+            {tab === "opiniones" && restaurant.features.reviews && (
               <section className="agency-card">
                 <h2>Recorrido de las reseñas</h2>
                 <p className="agency-muted">
@@ -1015,7 +1046,7 @@ export function RestaurantDetail({
                 </button>
               </section>
             )}
-            {restaurant.features.opinions && (
+            {tab === "opiniones" && restaurant.features.opinions && (
               <section className="agency-card">
                 <h2>La experiencia del cliente</h2>
                 <div className="agency-rating">
@@ -1066,7 +1097,7 @@ export function RestaurantDetail({
                 </button>
               </section>
             )}
-            {restaurant.features.orders && (
+            {tab === "reservas" && restaurant.features.orders && (
               <section className="agency-card">
                 <h2>Cobros QR registrados</h2>
                 <div className="agency-rating">
@@ -1083,7 +1114,8 @@ export function RestaurantDetail({
             )}
           </div>
         </>
-      ) : (
+      )}
+      {tab === "setup" && (
         <div className="agency-setup-grid">
           <section className="agency-card">
             <div className="agency-card-heading">
@@ -1139,6 +1171,7 @@ export function RestaurantDetail({
           </section>
         </div>
       )}
+      {tab === "setup" && (
       <section className="agency-card agency-contact-card" id="access">
         <RestaurantContact
           key={restaurant.id}
@@ -1165,6 +1198,7 @@ export function RestaurantDetail({
           </Link>
         </div>
       </section>
+      )}
     </>
   );
 }
