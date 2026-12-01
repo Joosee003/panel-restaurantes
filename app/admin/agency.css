@@ -1612,3 +1612,25 @@ html.dark .agency-insight.warning > svg {
 }
 .hub-tabs button[aria-selected="true"] { color: var(--agency-ink); border-bottom-color: var(--agency-brand); }
 .hub-period { margin-bottom: 18px; }
+
+/* Webs de clientes */
+.webs-heading-icon { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; color: var(--agency-brand); background: color-mix(in srgb, var(--agency-brand) 12%, transparent); }
+.webs-card { cursor: default; }
+.webs-card:hover { transform: none; }
+.webs-cover { height: 120px; align-items: flex-start; padding-top: 16px; }
+.webs-browser { position: relative; z-index: 1; display: flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 10px; background: rgb(255 255 255 / 90%); box-shadow: 0 6px 16px -8px rgb(15 23 42 / 40%); }
+.webs-browser i { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; }
+.webs-browser b { margin-left: 6px; font-size: 11px; font-weight: 600; color: #475569; }
+.webs-card .hub-card-body { padding-top: 20px; }
+.webs-place { font-size: 13px; margin-top: 2px; }
+.webs-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.webs-steps li { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 11px; color: var(--agency-muted); padding-top: 8px; border-top: 3px solid var(--agency-line); }
+.webs-steps li span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: var(--agency-soft); }
+.webs-steps li.done { border-top-color: #16a34a; color: var(--agency-ink); }
+.webs-steps li.done span { background: #16a34a; color: #fff; }
+.webs-steps li.now { border-top-color: #f59e0b; color: var(--agency-ink); font-weight: 650; }
+.webs-steps li.now span { background: #f59e0b; color: #fff; }
+.webs-pending { padding: 14px 16px; border-radius: 14px; background: var(--agency-soft); }
+.webs-pending strong { font-size: 13px; }
+.webs-pending ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; color: var(--agency-muted); }
+.webs-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }

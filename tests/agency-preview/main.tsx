@@ -6,6 +6,7 @@ import {
   RestaurantDetail,
 } from "@/app/admin/components/AgencyViews";
 import { RestaurantsGrid } from "@/app/admin/components/RestaurantHub";
+import { WebsHome } from "@/app/admin/components/WebsView";
 import { OnboardingWizard } from "@/app/admin/components/OnboardingWorkspace";
 import {
   buildAgencyOverview,
@@ -136,6 +137,7 @@ function Preview() {
           <div className="agency-nav-links">
             {[
               ["control", "Restaurantes", Store],
+              ["webs", "Webs", LayoutDashboard],
               ["todos", "Todos juntos", LayoutDashboard],
               ["onboarding", "Puesta en marcha", ClipboardList],
             ].map(([key, label, Icon]) => (
@@ -172,6 +174,8 @@ function Preview() {
                 })}
               />
             </>
+          ) : view === "webs" ? (
+            <WebsHome />
           ) : view === "todos" ? (
             <>
               <div className="agency-page-heading">

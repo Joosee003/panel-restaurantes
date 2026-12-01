@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ClipboardList,
+  Globe,
   LayoutDashboard,
   Loader2,
   LogOut,
@@ -128,6 +129,11 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                 href: "/admin/restaurantes",
                 label: "Restaurantes",
                 icon: Store,
+              },
+              {
+                href: "/admin/webs",
+                label: "Webs",
+                icon: Globe,
               },
               {
                 href: "/admin/control",

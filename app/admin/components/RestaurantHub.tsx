@@ -173,7 +173,7 @@ export function RestaurantsHome() {
             {data ? `${list.length} ${scope === "demos" ? "demos" : "restaurantes"}` : "Tus restaurantes"}
             <span className="hub-dot">.</span>
           </h1>
-          <p>Entra en cada uno para ver su web, su SEO local, sus reservas y sus opiniones.</p>
+          <p>Entra en cada uno para ver sus accesos y sus resultados.</p>
         </div>
         <Link href="/admin/onboarding-restaurante?nuevo=1" className="agency-button">
           <Plus size={17} />
