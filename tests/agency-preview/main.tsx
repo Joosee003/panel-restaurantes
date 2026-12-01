@@ -5,6 +5,8 @@ import {
   OverviewContent,
   RestaurantDetail,
 } from "@/app/admin/components/AgencyViews";
+import { RestaurantsGrid } from "@/app/admin/components/RestaurantHub";
+import { WebsHome } from "@/app/admin/components/WebsView";
 import { OnboardingWizard } from "@/app/admin/components/OnboardingWorkspace";
 import {
   buildAgencyOverview,
@@ -134,8 +136,9 @@ function Preview() {
           <p className="agency-nav-label">Tu espacio de trabajo</p>
           <div className="agency-nav-links">
             {[
-              ["control", "Centro de control", LayoutDashboard],
-              ["a", "Restaurantes", Store],
+              ["control", "Restaurantes", Store],
+              ["webs", "Webs", LayoutDashboard],
+              ["todos", "Todos juntos", LayoutDashboard],
               ["onboarding", "Puesta en marcha", ClipboardList],
             ].map(([key, label, Icon]) => (
               <a
@@ -171,6 +174,18 @@ function Preview() {
                 })}
               />
             </>
+          ) : view === "webs" ? (
+            <WebsHome />
+          ) : view === "todos" ? (
+            <>
+              <div className="agency-page-heading">
+                <div>
+                  <span className="agency-eyebrow">Todos juntos</span>
+                  <h1>Tu cartera, de un vistazo.</h1>
+                </div>
+              </div>
+              <OverviewContent data={overview} />
+            </>
           ) : restaurant ? (
             <RestaurantDetail
               restaurant={restaurant}
@@ -183,11 +198,14 @@ function Preview() {
             <>
               <div className="agency-page-heading">
                 <div>
-                  <span className="agency-eyebrow">Centro de control</span>
-                  <h1>Tu cartera, de un vistazo.</h1>
+                  <span className="agency-eyebrow">Tus restaurantes</span>
+                  <h1>
+                    {overview.restaurants.length} restaurantes
+                    <span className="hub-dot">.</span>
+                  </h1>
                   <p>
-                    Resultados, próximos pasos y servicios de todos tus
-                    restaurantes.
+                    Entra en cada uno para ver su web, su SEO local, sus
+                    reservas y sus opiniones.
                   </p>
                 </div>
                 <button
@@ -197,7 +215,7 @@ function Preview() {
                   Añadir restaurante
                 </button>
               </div>
-              <OverviewContent data={overview} />
+              <RestaurantsGrid restaurants={overview.restaurants} />
             </>
           )}
         </div>

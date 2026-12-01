@@ -96,7 +96,7 @@ export default function LoginPage() {
     }
 
     if (isAdmin)
-      return desiredPath?.startsWith("/admin") ? desiredPath : "/admin/control";
+      return desiredPath?.startsWith("/admin") ? desiredPath : "/admin/restaurantes";
     if (reputationResult.data?.length) {
       const ids = (restaurantResult.data || []).map(
         (row) => row.restaurante_id,

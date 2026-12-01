@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ClipboardList,
+  Globe,
   LayoutDashboard,
   Loader2,
   LogOut,
@@ -109,7 +110,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     <div className="agency-app">
       <nav className="agency-nav" aria-label="GastroHelp interno">
         <div className="agency-logo-row">
-          <Link className="agency-logo" href="/admin/control">
+          <Link className="agency-logo" href="/admin/restaurantes">
             <span className="agency-logo-mark">g.</span>GastroHelp
           </Link>
           <button
@@ -125,14 +126,19 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           <div className="agency-nav-links">
             {[
               {
-                href: "/admin/control",
-                label: "Centro de control",
-                icon: LayoutDashboard,
-              },
-              {
                 href: "/admin/restaurantes",
                 label: "Restaurantes",
                 icon: Store,
+              },
+              {
+                href: "/admin/webs",
+                label: "Webs",
+                icon: Globe,
+              },
+              {
+                href: "/admin/control",
+                label: "Todos juntos",
+                icon: LayoutDashboard,
               },
               {
                 href: "/admin/onboarding-restaurante",

@@ -29,6 +29,7 @@ export type RestaurantOverview = {
   name: string;
   phone: string | null;
   address: string | null;
+  links: { web: string | null; google: string | null; opinion: string | null };
   demo: boolean;
   plan: string;
   status: string;
@@ -714,6 +715,20 @@ export function buildAgencyOverview(
         id,
         name: text(restaurant, "nombre") || "Restaurante sin nombre",
         phone: text(restaurant, "telefono") || null,
+        links: {
+          web:
+            yes(web, "publicada") && text(web, "slug")
+              ? `/restaurante/${text(web, "slug")}`
+              : null,
+          google:
+            text(restaurant, "google_review_url") ||
+            text(config, "google_review_url") ||
+            null,
+          opinion:
+            yes(config, "active") && text(config, "slug")
+              ? `/opinion/${text(config, "slug")}`
+              : null,
+        },
         address: text(restaurant, "direccion") || null,
         demo:
           yes(web, "es_demo") ||

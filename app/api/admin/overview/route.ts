@@ -55,7 +55,7 @@ export async function GET(request: Request) {
         key: "webs",
         table: "restaurante_webs",
         columns:
-          "restaurante_id,es_demo,titular_legal,nif_cif,domicilio_legal,email_legal",
+          "restaurante_id,es_demo,slug,publicada,titular_legal,nif_cif,domicilio_legal,email_legal",
         order: "restaurante_id",
       },
       {

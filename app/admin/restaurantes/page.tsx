@@ -1,2 +1,2 @@
-import { AgencyDashboard } from "../components/AgencyViews";
-export default function RestaurantsPage() { return <AgencyDashboard directory/>; }
+import { RestaurantsHome } from "../components/RestaurantHub";
+export default function RestaurantsPage() { return <RestaurantsHome/>; }
