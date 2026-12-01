@@ -3,11 +3,11 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   ArrowUpRight,
-  CalendarDays,
   Globe,
-  MapPin,
+  LayoutDashboard,
   MessageCircle,
   Plus,
+  QrCode,
   RefreshCw,
   Star,
 } from "lucide-react";
@@ -31,20 +31,6 @@ function palette(id: string) {
   let hash = 0;
   for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
   return palettes[hash % palettes.length];
-}
-
-/** Canales que se pueden seguir desde la ficha. Web y SEO local aún no tienen datos guardados. */
-export function channels(restaurant: RestaurantOverview) {
-  return [
-    { key: "web", label: "Web", on: false },
-    { key: "seo", label: "SEO local", on: false },
-    { key: "reservas", label: "Reservas", on: restaurant.features.bookings },
-    {
-      key: "opiniones",
-      label: "Opiniones",
-      on: restaurant.features.opinions || restaurant.features.reviews,
-    },
-  ];
 }
 
 export function Sparkline({
@@ -134,9 +120,9 @@ function HubCard({
       <div className="hub-card-body">
         <h2>{restaurant.name}</h2>
         <div className="hub-chips">
-          {channels(restaurant).map((channel) => (
-            <span key={channel.key} className={channel.on ? "on" : ""}>
-              {channel.label}
+          {restaurant.services.map((service) => (
+            <span key={service} className="on">
+              {service}
             </span>
           ))}
         </div>
@@ -234,76 +220,85 @@ export function RestaurantsGrid({ restaurants }: { restaurants: RestaurantOvervi
   );
 }
 
-/** Franja de canales en la cabecera de la ficha. */
-export function ChannelStrip({
+/** Lo primero de la ficha: accesos directos a todo lo que tiene el restaurante. */
+export function RestaurantLinks({
   restaurant,
-  onSelect,
+  chat,
+  onPanel,
 }: {
   restaurant: RestaurantOverview;
-  onSelect: (tab: string) => void;
+  chat: string | null;
+  onPanel: () => void;
 }) {
-  const icons: Record<string, React.ReactNode> = {
-    web: <Globe size={18} />,
-    seo: <MapPin size={18} />,
-    reservas: <CalendarDays size={18} />,
-    opiniones: <MessageCircle size={18} />,
-  };
+  const [from, to] = palette(restaurant.id);
+  const items = [
+    restaurant.links.web && {
+      key: "web",
+      icon: <Globe size={22} />,
+      label: "Su web",
+      detail: "Ver la web pública",
+      href: restaurant.links.web,
+    },
+    restaurant.links.google && {
+      key: "google",
+      icon: <Star size={22} />,
+      label: "Reseñas en Google",
+      detail: "Abrir su ficha de Google",
+      href: restaurant.links.google,
+    },
+    restaurant.links.opinion && {
+      key: "opinion",
+      icon: <QrCode size={22} />,
+      label: "Página de opinión",
+      detail: "La que abre el QR de las mesas",
+      href: restaurant.links.opinion,
+    },
+    chat && {
+      key: "whatsapp",
+      icon: <MessageCircle size={22} />,
+      label: "WhatsApp",
+      detail: "Escribir al restaurante",
+      href: chat,
+    },
+  ].filter(Boolean) as {
+    key: string;
+    icon: React.ReactNode;
+    label: string;
+    detail: string;
+    href: string;
+  }[];
   return (
-    <div className="hub-strip">
-      {channels(restaurant).map((channel) => (
-        <button key={channel.key} className={channel.on ? "on" : ""} onClick={() => onSelect(channel.key)}>
-          <span className="hub-strip-icon">{icons[channel.key]}</span>
+    <div className="hub-links">
+      <button
+        className="hub-link main"
+        onClick={onPanel}
+        style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
+      >
+        <span className="hub-link-icon">
+          <LayoutDashboard size={24} />
+        </span>
+        <span>
+          <strong>Su panel</strong>
+          <small>Entrar como el restaurante</small>
+        </span>
+        <ArrowUpRight size={18} />
+      </button>
+      {items.map((item) => (
+        <a
+          key={item.key}
+          className="hub-link"
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="hub-link-icon">{item.icon}</span>
           <span>
-            <strong>{channel.label}</strong>
-            <small>{channel.on ? "Con datos" : "Sin conectar"}</small>
+            <strong>{item.label}</strong>
+            <small>{item.detail}</small>
           </span>
-        </button>
+          <ArrowUpRight size={18} />
+        </a>
       ))}
     </div>
-  );
-}
-
-const pending = {
-  web: {
-    icon: <Globe size={22} />,
-    title: "Estadísticas de la web",
-    text: "Cuando instalemos el contador en su web verás aquí cuánta gente entra, desde dónde llega y cuántos acaban reservando.",
-    metrics: ["Visitas", "Personas distintas", "Clics en Reservar", "Visitas que reservan"],
-  },
-  seo: {
-    icon: <MapPin size={22} />,
-    title: "SEO local en Google",
-    text: "Cuando conectemos su ficha de Google Business Profile verás aquí cuántas veces aparece en Google y Maps y qué hace la gente al verla.",
-    metrics: ["Veces que aparece", "Vistas en Maps", "Llamadas", "Cómo llegar"],
-  },
-} as const;
-
-export function PendingChannel({ kind }: { kind: "web" | "seo" }) {
-  const info = pending[kind];
-  return (
-    <section className="agency-card hub-pending">
-      <div className="hub-pending-head">
-        <span className="hub-pending-icon">{info.icon}</span>
-        <div>
-          <span className="agency-pill neutral">Sin conectar todavía</span>
-          <h2>{info.title}</h2>
-          <p className="agency-muted">{info.text}</p>
-        </div>
-      </div>
-      <div className="hub-pending-metrics">
-        {info.metrics.map((label) => (
-          <div key={label}>
-            <span>{label}</span>
-            <strong>—</strong>
-          </div>
-        ))}
-      </div>
-      <div className="hub-pending-chart" aria-hidden="true">
-        {Array.from({ length: 24 }, (_, index) => (
-          <i key={index} style={{ height: `${30 + ((index * 37) % 60)}%` }} />
-        ))}
-        <span>Aquí aparecerá la evolución día a día</span>
-      </div>
-    </section>
   );
 }

@@ -35,7 +35,7 @@ import {
 } from "@/lib/admin/overview";
 import { whatsappConversationUrl } from "@/lib/reviews/review-customers";
 import { useAgencyOverview } from "./useAgencyOverview";
-import { ChannelStrip, PendingChannel } from "./RestaurantHub";
+import { RestaurantLinks } from "./RestaurantHub";
 
 const integer = new Intl.NumberFormat("es-ES");
 const euros = new Intl.NumberFormat("es-ES", {
@@ -794,85 +794,59 @@ export function RestaurantDetail({
   reload: () => void;
 }) {
   const [tab, setTab] = useState("resumen");
+  const tabs = [
+    ["resumen", "Resumen"],
+    ...(restaurant.features.bookings || restaurant.features.orders
+      ? [["reservas", "Reservas"]]
+      : []),
+    ...(restaurant.features.opinions || restaurant.features.reviews
+      ? [["opiniones", "Opiniones"]]
+      : []),
+    ["setup", "Puesta en marcha"],
+  ];
   const chat = whatsappConversationUrl(restaurant.phone);
   const attendance = restaurant.attendance;
   return (
     <>
-      <div className="agency-page-heading">
-        <div>
-          <span
-            className={`agency-pill ${restaurant.demo ? "neutral" : "good"}`}
-          >
-            {restaurant.demo
-              ? "Demostración"
-              : statusLabel[restaurant.status] || restaurant.status}
-          </span>
-          <h1>{restaurant.name}</h1>
-          <p>{restaurant.services.join(" · ") || "Servicios por configurar"}</p>
-        </div>
-        <div className="agency-actions">
-          {chat && (
-            <a
-              className="agency-button secondary"
-              href={chat}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageCircle size={16} />
-              WhatsApp
-            </a>
-          )}
-          <button
-            className="agency-button"
-            onClick={() =>
-              open(
-                restaurant.reputationOnly
-                  ? `/opiniones-admin?restaurante=${restaurant.id}`
-                  : "/dashboard",
-                !restaurant.reputationOnly,
-              )
-            }
-          >
-            Abrir su panel
-            <ExternalLink size={16} />
-          </button>
-        </div>
+      <div className="hub-detail-head">
+        <span className="agency-pill neutral">
+          {restaurant.demo
+            ? "Demostración"
+            : statusLabel[restaurant.status] || restaurant.status}
+        </span>
+        <h1>{restaurant.name}</h1>
       </div>
-      <div className="agency-toolbar">
-        <fieldset className="agency-segments">
-          <legend className="sr-only">Vista del restaurante</legend>
-          {[
-            ["resumen", "Resumen"],
-            ["web", "Web"],
-            ["seo", "SEO local"],
-            ["reservas", "Reservas"],
-            ["opiniones", "Opiniones"],
-            ["setup", "Puesta en marcha"],
-          ].map(([key, label]) => (
-            <button
-              key={key}
-              aria-pressed={tab === key}
-              onClick={() => setTab(key)}
-            >
-              {label}
-              {key === "setup" && <span>{restaurant.progress}%</span>}
-            </button>
-          ))}
-        </fieldset>
-        <div className="agency-actions">
+      <RestaurantLinks
+        restaurant={restaurant}
+        chat={chat}
+        onPanel={() =>
+          open(
+            restaurant.reputationOnly
+              ? `/opiniones-admin?restaurante=${restaurant.id}`
+              : "/dashboard",
+            !restaurant.reputationOnly,
+          )
+        }
+      />
+      <div className="hub-tabs" role="tablist" aria-label="Vista del restaurante">
+        {tabs.map(([key, label]) => (
+          <button
+            key={key}
+            role="tab"
+            aria-selected={tab === key}
+            onClick={() => setTab(key)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {tab !== "setup" && (
+        <div className="hub-period">
           <PeriodPicker days={days} onChange={setDays} />
-          <button
-            className="agency-icon-button"
-            onClick={reload}
-            aria-label="Actualizar restaurante"
-          >
-            <RefreshCw size={17} />
-          </button>
         </div>
-      </div>
+      )}
       {tab === "resumen" && (
         <>
-          <ChannelStrip restaurant={restaurant} onSelect={setTab} />
           <div className="agency-stats">
             <MetricCard
               label="Reservas"
@@ -951,8 +925,6 @@ export function RestaurantDetail({
           </div>
         </>
       )}
-      {tab === "web" && <PendingChannel kind="web" />}
-      {tab === "seo" && <PendingChannel kind="seo" />}
       {tab === "reservas" &&
         !restaurant.features.bookings &&
         !restaurant.features.orders && (

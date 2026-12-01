@@ -1549,3 +1549,66 @@ html.dark .agency-insight.warning > svg {
 @media (prefers-reduced-motion: reduce) {
   .hub-card, .hub-card:hover, .hub-strip button:hover { animation: none; transform: none; }
 }
+
+/* Ficha: cabecera limpia, accesos primero */
+.hub-detail-head { margin-bottom: 18px; }
+.hub-detail-head h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 0; }
+.hub-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.hub-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--agency-line);
+  background: var(--agency-card);
+  color: var(--agency-ink);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hub-link:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -16px rgb(15 23 42 / 30%); }
+.hub-link > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.hub-link strong { font-size: 15px; }
+.hub-link small { font-size: 12px; color: var(--agency-muted); }
+.hub-link > svg { color: var(--agency-muted); flex-shrink: 0; }
+.hub-link-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--agency-brand);
+  background: color-mix(in srgb, var(--agency-brand) 12%, transparent);
+}
+.hub-link.main { border: 0; color: #fff; }
+.hub-link.main small, .hub-link.main > svg { color: rgb(255 255 255 / 85%); }
+.hub-link.main .hub-link-icon { background: rgb(255 255 255 / 22%); color: #fff; }
+.hub-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--agency-line);
+  margin-bottom: 18px;
+  overflow-x: auto;
+}
+.hub-tabs button {
+  padding: 12px 16px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--agency-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hub-tabs button[aria-selected="true"] { color: var(--agency-ink); border-bottom-color: var(--agency-brand); }
+.hub-period { margin-bottom: 18px; }
