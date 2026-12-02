@@ -54,6 +54,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/demo", destination: "/login", permanent: false }];
+  },
   async headers() {
     return [
       {

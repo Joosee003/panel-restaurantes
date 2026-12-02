@@ -67,10 +67,9 @@ test("the new visual system stays scoped to the panel and approved surfaces", ()
   assert.match(layout, /pathname\.startsWith\("\/clientes\/"\)/);
 });
 
-test("demo access preserves the current host", () => {
+test("the public demo stays retired", () => {
   const login = source("app/(public)/login/page.tsx");
-  const demo = source("app/demo/page.tsx");
-  assert.match(login, /href="\/demo"/);
-  assert.doesNotMatch(login, /href="https:\/\/panel\.gastrohelp\.es\/demo"/);
-  assert.match(demo, /window\.location\.replace\("\/dashboard"\)/);
+  const config = source("next.config.ts");
+  assert.doesNotMatch(login, /\/demo/);
+  assert.match(config, /source: "\/demo", destination: "\/login"/);
 });

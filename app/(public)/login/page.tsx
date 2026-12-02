@@ -576,13 +576,6 @@ export default function LoginPage() {
                   Las cuentas se activan únicamente mediante invitación de
                   GastroHelp.
                 </p>
-                <a
-                  href="/demo"
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-black text-blue-700 transition hover:text-blue-950"
-                >
-                  ¿Todavía no eres cliente? Explora la demo{" "}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
               </div>
             </div>
           </form>
