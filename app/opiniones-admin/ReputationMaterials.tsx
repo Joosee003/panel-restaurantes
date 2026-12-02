@@ -812,8 +812,8 @@ function buildHorizontalSvg(args: SvgArgs) {
   const titleSize = Math.round(height * 0.105);
   const subtitleSize = Math.round(titleSize * 0.35);
   const titleLines = wrapText(title, 20, 2);
-  const subtitleLines = wrapText(subtitle, 34, 2);
-  const titleStart = panelY + logoSize + margin * 1.15 + titleSize;
+  const subtitleLines = wrapText(subtitle, 40, 2);
+  const titleStart = panelY + logoSize + margin * 0.55 + titleSize;
   const subtitleStart = titleStart + titleLines.length * titleSize * 1.03 + titleSize * 0.42;
   const ctaHeight = Math.max(34, Math.round(height * 0.10));
   const ctaY = panelY + panelHeight - ctaHeight - margin * 0.55;

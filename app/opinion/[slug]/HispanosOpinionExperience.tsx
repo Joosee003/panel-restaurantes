@@ -89,7 +89,7 @@ export default function HispanosOpinionExperience({ slug }: { slug: string }) {
           background: rgba(255, 255, 255, 0.975) !important;
           box-shadow: 0 42px 130px rgba(1, 20, 49, 0.48) !important;
         }
-        .hispanos-public main section > div:first-child {
+        .hispanos-public > main > div > section > div:first-child {
           background: linear-gradient(90deg, #062b5c, #2478d4) !important;
         }
         .hispanos-public main button,
