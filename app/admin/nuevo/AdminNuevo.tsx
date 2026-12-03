@@ -60,47 +60,7 @@ function Foto({ src, letra, className }: { src: string | null; letra: string; cl
 }
 
 function Fondo() {
-  const lienzo = useRef<HTMLCanvasElement>(null);
-  const foco = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const cv = lienzo.current, f = foco.current;
-    if (!cv || !f) return;
-    const cx = cv.getContext("2d");
-    if (!cx) return;
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    let w = 0, h = 0, mx = 0.5, my = 0.3, id = 0;
-    const manchas = [
-      { c: "255,122,61", r: 0.55, x: 0.15, y: 0.2, s: 0.00011 },
-      { c: "255,196,107", r: 0.45, x: 0.85, y: 0.15, s: 0.00015 },
-      { c: "180,60,40", r: 0.6, x: 0.6, y: 0.95, s: 0.00009 },
-      { c: "90,60,160", r: 0.5, x: 0.05, y: 0.85, s: 0.00013 },
-    ];
-    const chispas = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), v: 0.0004 + Math.random() * 0.0012, r: 0.6 + Math.random() * 1.8, f: Math.random() * 6 }));
-    const tam = () => { w = cv.width = innerWidth * dpr; h = cv.height = innerHeight * dpr; };
-    const mover = (e: PointerEvent) => { mx = e.clientX / innerWidth; my = e.clientY / innerHeight; f.style.left = e.clientX + "px"; f.style.top = e.clientY + "px"; };
-    tam();
-    addEventListener("resize", tam);
-    addEventListener("pointermove", mover);
-    const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    const pinta = (t: number) => {
-      cx.fillStyle = "#08090d"; cx.fillRect(0, 0, w, h); cx.globalCompositeOperation = "lighter";
-      manchas.forEach((m, i) => {
-        const x = (m.x + Math.sin(t * m.s + i) * 0.08 + (mx - 0.5) * 0.05) * w, y = (m.y + Math.cos(t * m.s * 1.3 + i) * 0.06 + (my - 0.5) * 0.05) * h, r = m.r * Math.max(w, h);
-        const g = cx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${m.c},.20)`); g.addColorStop(1, `rgba(${m.c},0)`); cx.fillStyle = g; cx.fillRect(0, 0, w, h);
-      });
-      chispas.forEach((p) => {
-        p.y -= p.v; if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
-        const a = 0.25 + 0.35 * Math.sin(t * 0.002 + p.f);
-        cx.beginPath(); cx.arc((p.x + Math.sin(t * 0.0005 + p.f) * 0.01) * w, p.y * h, p.r * dpr, 0, 7);
-        cx.fillStyle = `rgba(255,${150 + ((p.f * 15) | 0)},90,${a})`; cx.fill();
-      });
-      cx.globalCompositeOperation = "source-over";
-      if (!quieto) id = requestAnimationFrame(pinta);
-    };
-    id = requestAnimationFrame(pinta);
-    return () => { cancelAnimationFrame(id); removeEventListener("resize", tam); removeEventListener("pointermove", mover); };
-  }, []);
-  return (<><canvas id="fondo" ref={lienzo} /><div className="foco" ref={foco} /><div className="grano" /></>);
+  return <div className="fondo-fijo" aria-hidden />;
 }
 
 function Inicio({ clientes }: { clientes: ClienteAdmin[] }) {
@@ -355,7 +315,10 @@ export default function AdminNuevo({ vista }: { vista: Vista }) {
     <div className="gha">
       <Fondo />
       <header className="barra">
-        <Link className="marca" href="/admin"><i>GH</i> GastroHelp <small>admin</small></Link>
+        <Link className="marca" href="/admin">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <span className="logo"><img src="/brand/gastrohelp-logo-ancho.png" alt="" /></span> GastroHelp <small>admin</small>
+        </Link>
         <nav>
           <Link href="/admin" className={vista.tipo !== "ajustes" ? "on" : ""}>Restaurantes</Link>
           <Link href="/admin/ajustes" className={vista.tipo === "ajustes" ? "on" : ""}>Ajustes</Link>

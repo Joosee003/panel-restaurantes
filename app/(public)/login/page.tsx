@@ -342,8 +342,9 @@ export default function LoginPage() {
           <div className="clientWelcomeCard relative w-full max-w-[720px] overflow-hidden rounded-[2.2rem] border border-blue-300/20 bg-[#071326]/95 p-7 text-center shadow-[0_45px_160px_rgba(0,0,0,.65)] backdrop-blur-3xl sm:p-10">
             <div className="welcomeGrid absolute inset-0" />
             <div className="relative">
-              <div className="welcomeLogo mx-auto flex h-16 w-16 items-center justify-center rounded-[1.35rem] bg-gradient-to-br from-[#1601ad] to-blue-500 text-white shadow-2xl shadow-blue-600/35">
-                <ShieldCheck className="h-8 w-8" />
+              <div className="welcomeLogo mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-[1.35rem] bg-white shadow-2xl shadow-blue-600/35">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/gastrohelp-mark.png" alt="" className="h-full w-full object-contain" />
               </div>
               <p className="mt-6 text-[10px] font-black uppercase tracking-[0.24em] text-blue-300">
                 Red GastroHelp conectada
@@ -386,8 +387,9 @@ export default function LoginPage() {
       <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1440px] grid-cols-1 items-center gap-8 px-4 py-28 lg:grid-cols-[1.04fr_.96fr] lg:gap-16 lg:px-10 lg:py-16 xl:px-16">
         <section className="hidden bg-transparent lg:block">
           <div className="mb-10 inline-flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1601ad] to-blue-500 shadow-xl shadow-blue-700/30">
-              <ShieldCheck className="h-6 w-6" />
+            <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-xl shadow-blue-700/30">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/gastrohelp-mark.png" alt="GastroHelp" className="h-full w-full object-contain" />
             </div>
             <div>
               <div className="text-xl font-black tracking-[-0.04em] text-white">
@@ -477,8 +479,9 @@ export default function LoginPage() {
             <div className="relative">
               <div className="mb-8 flex items-start justify-between gap-5">
                 <div>
-                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1601ad] to-blue-500 text-white shadow-xl shadow-blue-700/25 lg:hidden">
-                    <ShieldCheck className="h-7 w-7" />
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-xl shadow-blue-700/25 ring-1 ring-slate-200 lg:hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/brand/gastrohelp-mark.png" alt="GastroHelp" className="h-full w-full object-contain" />
                   </div>
                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-700">
                     Área privada

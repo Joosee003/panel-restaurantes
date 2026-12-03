@@ -120,7 +120,10 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       <nav className="agency-nav" aria-label="GastroHelp interno">
         <div className="agency-logo-row">
           <Link className="agency-logo" href="/admin">
-            <span className="agency-logo-mark">g.</span>GastroHelp
+            <span className="agency-logo-mark">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/gastrohelp-logo-ancho.png" alt="" />
+            </span>GastroHelp
           </Link>
           <button
             className="agency-mobile-logout"

@@ -236,6 +236,8 @@ export default function Sidebar({
         }
       }}>
       <Link href="/dashboard" className="gh-nav-brand" onClick={navigate}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="gh-nav-logo" src="/brand/gastrohelp-logo-ancho.png" alt="" />
         <strong>GastroHelp</strong><span>{restauranteNombre}</span>
       </Link>
       <nav className="gh-nav-primary" aria-label="Principal">

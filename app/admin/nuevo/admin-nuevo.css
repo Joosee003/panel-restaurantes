@@ -3,9 +3,9 @@
 @font-face{font-family:"GHBodoni";src:url(/gh-admin/fonts/bodoni-italic.woff2) format("woff2");font-style:italic;font-weight:400 900;font-display:swap}
 @font-face{font-family:"GHHanken";src:url(/gh-admin/fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
  .gha{
-  --ink:#08090d; --ink2:#10121a; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
-  --txt:#f4efe8; --mut:rgba(244,239,232,.62); --dim:rgba(244,239,232,.38);
-  --ember:#ff7a3d; --gold:#ffc46b; --ok:#5fe0a1; --wait:#ffc46b; --todo:rgba(244,239,232,.28);
+  --ink:#04060b; --ink2:#0a0f1a; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --txt:#f6f8fc; --mut:rgba(246,248,252,.64); --dim:rgba(246,248,252,.4);
+  --ember:#2f6bff; --gold:#ffd23f; --ok:#5fe0a1; --wait:#ffd23f; --todo:rgba(246,248,252,.28);
   --r:22px; --ease:cubic-bezier(.22,1,.36,1);
 }
 .gha *{box-sizing:border-box;margin:0;padding:0}
@@ -21,20 +21,20 @@
   animation:gha-grano 1.2s steps(6) infinite}
 @keyframes gha-grano{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,4%)}80%{transform:translate(5%,1%)}100%{transform:translate(0,0)}}
 .gha .foco{position:fixed;z-index:0;width:620px;height:620px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,122,61,.16),transparent 62%);transform:translate(-50%,-50%);left:50%;top:30%;transition:opacity .6s}
+  background:radial-gradient(circle,rgba(47,107,255,.16),transparent 62%);transform:translate(-50%,-50%);left:50%;top:30%;transition:opacity .6s}
 
 /* ---------- barra ---------- */
 .gha .barra{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:16px clamp(18px,4vw,48px);
-  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);background:linear-gradient(180deg,rgba(8,9,13,.78),rgba(8,9,13,.35));border-bottom:1px solid var(--line)}
+  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);background:linear-gradient(180deg,rgba(4,6,11,.78),rgba(4,6,11,.35));border-bottom:1px solid var(--line)}
 .gha .marca{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em}
-.gha .marca i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;
-  background:conic-gradient(from 210deg,var(--ember),var(--gold),var(--ember));color:#1a0d05;box-shadow:0 0 24px rgba(255,122,61,.45)}
+.gha .marca .logo{width:70px;height:40px;border-radius:11px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 6px 22px rgba(47,107,255,.4)}
+.gha .marca .logo img{width:100%;height:100%;object-fit:contain}
 .gha .marca small{font-weight:500;color:var(--dim);margin-left:4px}
 .gha .barra nav{margin-left:auto;display:flex;gap:6px;padding:4px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.03)}
 .gha .barra nav a{padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mut);transition:.3s var(--ease)}
 .gha .barra nav a.on{background:var(--txt);color:var(--ink)}
 .gha .aviso{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
-  padding:8px 14px;border-radius:99px;background:rgba(255,196,107,.12);border:1px solid rgba(255,196,107,.35);color:var(--gold);backdrop-filter:blur(10px)}
+  padding:8px 14px;border-radius:99px;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.35);color:var(--gold);backdrop-filter:blur(10px)}
 
 .gha .gha-main{padding:clamp(22px,4vw,56px) clamp(18px,4vw,48px) 90px;max-width:1380px;margin:0 auto}
 
@@ -52,29 +52,29 @@
   border:1px solid var(--line2);background:var(--ink2);transform-style:preserve-3d;
   opacity:0;transform:translateY(40px) scale(.97);transition:transform .9s var(--ease),opacity .9s var(--ease),box-shadow .5s}
 .gha .ficha.ver{opacity:1;transform:none}
-.gha .ficha:hover{box-shadow:0 30px 80px -20px rgba(255,122,61,.35),0 0 0 1px rgba(255,196,107,.25)}
+.gha .ficha:hover{box-shadow:0 30px 80px -20px rgba(47,107,255,.35),0 0 0 1px rgba(255,210,63,.25)}
 .gha .ficha .foto{position:absolute;inset:0;z-index:-2}
 .gha .ficha .foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease),filter 1s}
 .gha .ficha:hover .foto img{transform:scale(1.16)}
-.gha .ficha::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,9,13,.25) 0%,rgba(8,9,13,0) 30%,rgba(8,9,13,.55) 58%,rgba(8,9,13,.97) 100%)}
+.gha .ficha::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,6,11,.25) 0%,rgba(4,6,11,0) 30%,rgba(4,6,11,.55) 58%,rgba(4,6,11,.97) 100%)}
 .gha .ficha .brillo{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s;
   background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.18),transparent 45%)}
 .gha .ficha:hover .brillo{opacity:1}
 .gha .ficha .sin-foto{position:absolute;inset:0;z-index:-2;display:grid;place-items:center;
-  background:radial-gradient(circle at 30% 20%,rgba(255,122,61,.35),transparent 55%),radial-gradient(circle at 80% 90%,rgba(255,196,107,.22),transparent 50%),#14100e}
+  background:radial-gradient(circle at 30% 20%,rgba(47,107,255,.35),transparent 55%),radial-gradient(circle at 80% 90%,rgba(255,210,63,.22),transparent 50%),#070c18}
 .gha .ficha .sin-foto span{font-family:"GHBodoni";font-size:150px;font-style:italic;color:rgba(255,255,255,.08)}
 .gha .ficha .cont{position:absolute;inset:auto 0 0 0;padding:22px;transform:translateZ(40px)}
 .gha .estado{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;
-  background:rgba(8,9,13,.55);backdrop-filter:blur(8px);border:1px solid var(--line2)}
+  background:rgba(4,6,11,.55);backdrop-filter:blur(8px);border:1px solid var(--line2)}
 .gha .estado::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
 .gha .e-ok{color:var(--ok)} .gha .e-wait{color:var(--wait)} .gha .e-todo{color:var(--mut)}
 .gha .ficha .arriba{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;gap:8px}
-.gha .ficha .cuota{font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;background:rgba(244,239,232,.92);color:var(--ink)}
+.gha .ficha .cuota{font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;background:rgba(246,248,252,.92);color:var(--ink)}
 .gha .ficha h2{font-family:"GHBodoni";font-weight:500;font-size:clamp(30px,3vw,40px);line-height:1;letter-spacing:-.01em;margin-bottom:6px}
 .gha .ficha p{color:var(--mut);font-size:14px}
 .gha .segs{display:flex;gap:5px;margin-top:16px}
 .gha .segs i{flex:1;height:5px;border-radius:9px;background:var(--todo);overflow:hidden;position:relative}
-.gha .segs i.ok{background:var(--ok)} .gha .segs i.wait{background:linear-gradient(90deg,var(--wait),rgba(255,196,107,.35))}
+.gha .segs i.ok{background:var(--ok)} .gha .segs i.wait{background:linear-gradient(90deg,var(--wait),rgba(255,210,63,.35))}
 .gha .segs i.wait::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:gha-barrido 2.2s infinite}
 @keyframes gha-barrido{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .gha .ficha .ir{position:absolute;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
@@ -86,9 +86,9 @@
 .gha .volver:hover{color:var(--txt);border-color:var(--line2)}
 .gha .heroe{position:relative;border-radius:calc(var(--r) + 6px);overflow:hidden;min-height:clamp(320px,52vh,520px);display:flex;align-items:flex-end;border:1px solid var(--line2);isolation:isolate}
 .gha .heroe>img,.gha .heroe>.sin-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:gha-kenburns 22s ease-in-out infinite alternate}
-.gha .heroe>.sin-foto{background:radial-gradient(circle at 25% 25%,rgba(255,122,61,.45),transparent 55%),radial-gradient(circle at 85% 85%,rgba(255,196,107,.3),transparent 50%),#14100e}
+.gha .heroe>.sin-foto{background:radial-gradient(circle at 25% 25%,rgba(47,107,255,.45),transparent 55%),radial-gradient(circle at 85% 85%,rgba(255,210,63,.3),transparent 50%),#070c18}
 @keyframes gha-kenburns{from{transform:scale(1.05)}to{transform:scale(1.18) translate(-2%,-2%)}}
-.gha .heroe::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,9,13,.92) 0%,rgba(8,9,13,.55) 45%,rgba(8,9,13,.1) 100%),linear-gradient(0deg,rgba(8,9,13,.85),transparent 50%)}
+.gha .heroe::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,6,11,.92) 0%,rgba(4,6,11,.55) 45%,rgba(4,6,11,.1) 100%),linear-gradient(0deg,rgba(4,6,11,.85),transparent 50%)}
 .gha .heroe .cont{padding:clamp(22px,4vw,48px);max-width:760px}
 .gha .heroe h1{font-family:"GHBodoni";font-weight:500;font-size:clamp(44px,7vw,96px);line-height:.92;letter-spacing:-.02em;margin:14px 0 12px}
 .gha .heroe h1 .pal{display:inline-block;white-space:nowrap}
@@ -96,11 +96,11 @@
 @keyframes gha-letra{to{opacity:1;transform:none}}
 .gha .heroe p{color:var(--mut);font-size:clamp(15px,1.4vw,18px)}
 .gha .datos{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.gha .datos div{padding:10px 14px;border-radius:14px;background:rgba(8,9,13,.5);backdrop-filter:blur(10px);border:1px solid var(--line2)}
+.gha .datos div{padding:10px 14px;border-radius:14px;background:rgba(4,6,11,.5);backdrop-filter:blur(10px);border:1px solid var(--line2)}
 .gha .datos b{display:block;font-size:17px} .gha .datos span{font-size:12px;color:var(--mut)}
 
 .gha .pestanas{position:sticky;top:88px;z-index:10;display:flex;gap:4px;margin:26px 0 22px;padding:5px;border-radius:99px;border:1px solid var(--line);
-  background:rgba(8,9,13,.6);backdrop-filter:blur(16px);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+  background:rgba(4,6,11,.6);backdrop-filter:blur(16px);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .gha .pestanas button{position:relative;z-index:1;padding:11px 20px;border-radius:99px;font-weight:600;font-size:15px;color:var(--mut);white-space:nowrap;transition:color .35s}
 .gha .pestanas button.on{color:var(--ink)}
 .gha .pestanas .pastilla{position:absolute;z-index:0;top:5px;bottom:5px;border-radius:99px;background:var(--txt);transition:left .5s var(--ease),width .5s var(--ease)}
@@ -126,7 +126,7 @@
 /* enlaces */
 .gha .enlaces{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
 .gha .enl{display:flex;align-items:center;gap:16px;padding:18px 18px 18px 16px;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,255,255,.03);transition:.4s var(--ease)}
-.gha .enl:hover{transform:translateY(-4px);border-color:rgba(255,196,107,.4);background:rgba(255,196,107,.06)}
+.gha .enl:hover{transform:translateY(-4px);border-color:rgba(255,210,63,.4);background:rgba(255,210,63,.06)}
 .gha .enl .ico{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.06)}
 .gha .enl b{display:block;font-size:17px}
 .gha .enl>div{min-width:0}
@@ -160,7 +160,7 @@
 .gha .comparar .antes-img{filter:grayscale(1) brightness(.55) contrast(.9);clip-path:inset(0 calc(100% - var(--c,50%)) 0 0)}
 .gha .comparar .mango{position:absolute;top:0;bottom:0;left:var(--c,50%);width:2px;background:var(--txt);cursor:ew-resize}
 .gha .comparar .mango::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--txt);color:var(--ink);font-weight:800}
-.gha .comparar .et{position:absolute;bottom:14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(8,9,13,.6);backdrop-filter:blur(8px)}
+.gha .comparar .et{position:absolute;bottom:14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(4,6,11,.6);backdrop-filter:blur(8px)}
 
 /* ajustes */
 .gha .ajustes{display:grid;gap:14px;max-width:760px}
@@ -210,10 +210,14 @@
 .gha .ver-foto{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:16px;overflow:hidden}
 .gha .ver-foto img{transition:transform .5s var(--ease)}
 .gha .ver-foto:hover img{transform:scale(1.03)}
-.gha .grande{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:4vmin;background:rgba(8,6,5,.88);backdrop-filter:blur(6px);opacity:0;animation:gha-fundir .25s forwards;cursor:zoom-out}
+.gha .grande{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:4vmin;background:rgba(2,4,9,.88);backdrop-filter:blur(6px);opacity:0;animation:gha-fundir .25s forwards;cursor:zoom-out}
 .gha .grande img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.gha .grande button{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.06);color:var(--cream,#f3e9dc);font-size:18px;cursor:pointer}
+.gha .grande button{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.06);color:var(--cream,#f6f8fc);font-size:18px;cursor:pointer}
 .gha .hito.sin{grid-template-columns:minmax(0,220px) minmax(0,1fr)}
 .gha .hito.sin .hueco{aspect-ratio:auto;height:96px}
 @media (max-width:720px){.gha .hito.sin{grid-template-columns:1fr}.gha .hito.sin .hueco{height:64px}}
 @media (max-width:420px){.gha .pestanas{gap:0}.gha .pestanas button{padding:10px 11px;font-size:13px}}
+
+/* Fondo limpio de marca (sin animación) */
+.gha .fondo-fijo{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 55% at 50% -12%,rgba(47,107,255,.22),transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(47,107,255,.08),transparent 70%),var(--ink)}

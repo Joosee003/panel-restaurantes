@@ -70,7 +70,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="#gh-workspace" className="gh-skip-link">Saltar al contenido</a>
               <div className="gh-desktop-navigation"><Sidebar /></div>
               <div className="gh-mobile-top">
-                <Link href="/dashboard" aria-label="GastroHelp, Hoy">GastroHelp</Link>
+                <Link href="/dashboard" aria-label="GastroHelp, Hoy">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="gh-mobile-logo" src="/brand/gastrohelp-logo-ancho.png" alt="" />GastroHelp
+                </Link>
                 <span>{title}</span>
                 <button type="button" onClick={() => setMobileOpen(true)} aria-label="Abrir navegación" aria-haspopup="dialog"><Menu size={21} /></button>
               </div>

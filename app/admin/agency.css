@@ -90,13 +90,17 @@ html.dark .agency-app {
 .agency-logo-mark {
   display: grid;
   place-items: center;
-  width: 37px;
+  width: 64px;
   height: 37px;
   border-radius: 12px;
-  background: #1d4ed8;
-  color: white;
-  font-size: 21px;
-  letter-spacing: -0.07em;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+.agency-logo-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .agency-nav-label {
   color: var(--agency-muted);
@@ -1146,7 +1150,7 @@ html.dark .agency-app {
     font-size: 18px;
   }
   .agency-logo-mark {
-    width: 32px;
+    width: 56px;
     height: 32px;
     font-size: 18px;
   }
