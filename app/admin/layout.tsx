@@ -106,6 +106,15 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     );
   }
 
+  // Pantallas nuevas del admin: van a pantalla completa, con su propia barra.
+  if (
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/cliente/") ||
+    pathname === "/admin/ajustes"
+  ) {
+    return <>{children}</>;
+  }
+
   return (
     <div className="agency-app">
       <nav className="agency-nav" aria-label="GastroHelp interno">

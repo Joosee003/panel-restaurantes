@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import AdminNuevo from "./nuevo/AdminNuevo";
 
 export default function AdminPage() {
-  redirect("/admin/restaurantes");
+  return <AdminNuevo vista={{ tipo: "inicio" }} />;
 }

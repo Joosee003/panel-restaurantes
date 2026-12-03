@@ -1,0 +1,198 @@
+
+@font-face{font-family:"GHBodoni";src:url(/gh-admin/fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"GHBodoni";src:url(/gh-admin/fonts/bodoni-italic.woff2) format("woff2");font-style:italic;font-weight:400 900;font-display:swap}
+@font-face{font-family:"GHHanken";src:url(/gh-admin/fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+ .gha{
+  --ink:#08090d; --ink2:#10121a; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --txt:#f4efe8; --mut:rgba(244,239,232,.62); --dim:rgba(244,239,232,.38);
+  --ember:#ff7a3d; --gold:#ffc46b; --ok:#5fe0a1; --wait:#ffc46b; --todo:rgba(244,239,232,.28);
+  --r:22px; --ease:cubic-bezier(.22,1,.36,1);
+}
+.gha *{box-sizing:border-box;margin:0;padding:0}
+.gha{position:relative;min-height:100dvh;overflow-x:clip;background:var(--ink);color:var(--txt);font-family:"GHHanken",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.gha button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.gha a{color:inherit;text-decoration:none}
+.gha img{display:block;max-width:100%}
+
+/* ---------- fondo vivo ---------- */
+.gha #fondo{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+.gha .grano{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:gha-grano 1.2s steps(6) infinite}
+@keyframes gha-grano{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,4%)}80%{transform:translate(5%,1%)}100%{transform:translate(0,0)}}
+.gha .foco{position:fixed;z-index:0;width:620px;height:620px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,122,61,.16),transparent 62%);transform:translate(-50%,-50%);left:50%;top:30%;transition:opacity .6s}
+
+/* ---------- barra ---------- */
+.gha .barra{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:16px clamp(18px,4vw,48px);
+  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);background:linear-gradient(180deg,rgba(8,9,13,.78),rgba(8,9,13,.35));border-bottom:1px solid var(--line)}
+.gha .marca{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em}
+.gha .marca i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;
+  background:conic-gradient(from 210deg,var(--ember),var(--gold),var(--ember));color:#1a0d05;box-shadow:0 0 24px rgba(255,122,61,.45)}
+.gha .marca small{font-weight:500;color:var(--dim);margin-left:4px}
+.gha .barra nav{margin-left:auto;display:flex;gap:6px;padding:4px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.03)}
+.gha .barra nav a{padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mut);transition:.3s var(--ease)}
+.gha .barra nav a.on{background:var(--txt);color:var(--ink)}
+.gha .aviso{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 14px;border-radius:99px;background:rgba(255,196,107,.12);border:1px solid rgba(255,196,107,.35);color:var(--gold);backdrop-filter:blur(10px)}
+
+.gha .gha-main{padding:clamp(22px,4vw,56px) clamp(18px,4vw,48px) 90px;max-width:1380px;margin:0 auto}
+
+/* ---------- portada ---------- */
+.gha .titulo{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,44px)}
+.gha .titulo h1{font-family:"GHBodoni";font-weight:500;font-size:clamp(46px,8vw,112px);line-height:.9;letter-spacing:-.02em}
+.gha .titulo h1 em{font-style:italic;color:var(--ember)}
+.gha .resumen{display:flex;gap:10px;flex-wrap:wrap}
+.gha .resumen div{padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);min-width:120px}
+.gha .resumen b{display:block;font-family:"GHBodoni";font-size:34px;font-weight:500;line-height:1}
+.gha .resumen span{font-size:12px;color:var(--mut)}
+
+.gha .rejilla{display:grid;gap:clamp(14px,2vw,24px);grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.gha .ficha{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;cursor:pointer;isolation:isolate;
+  border:1px solid var(--line2);background:var(--ink2);transform-style:preserve-3d;
+  opacity:0;transform:translateY(40px) scale(.97);transition:transform .9s var(--ease),opacity .9s var(--ease),box-shadow .5s}
+.gha .ficha.ver{opacity:1;transform:none}
+.gha .ficha:hover{box-shadow:0 30px 80px -20px rgba(255,122,61,.35),0 0 0 1px rgba(255,196,107,.25)}
+.gha .ficha .foto{position:absolute;inset:0;z-index:-2}
+.gha .ficha .foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease),filter 1s}
+.gha .ficha:hover .foto img{transform:scale(1.16)}
+.gha .ficha::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,9,13,.25) 0%,rgba(8,9,13,0) 30%,rgba(8,9,13,.55) 58%,rgba(8,9,13,.97) 100%)}
+.gha .ficha .brillo{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.18),transparent 45%)}
+.gha .ficha:hover .brillo{opacity:1}
+.gha .ficha .sin-foto{position:absolute;inset:0;z-index:-2;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 20%,rgba(255,122,61,.35),transparent 55%),radial-gradient(circle at 80% 90%,rgba(255,196,107,.22),transparent 50%),#14100e}
+.gha .ficha .sin-foto span{font-family:"GHBodoni";font-size:150px;font-style:italic;color:rgba(255,255,255,.08)}
+.gha .ficha .cont{position:absolute;inset:auto 0 0 0;padding:22px;transform:translateZ(40px)}
+.gha .estado{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;
+  background:rgba(8,9,13,.55);backdrop-filter:blur(8px);border:1px solid var(--line2)}
+.gha .estado::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.gha .e-ok{color:var(--ok)} .gha .e-wait{color:var(--wait)} .gha .e-todo{color:var(--mut)}
+.gha .ficha .arriba{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;gap:8px}
+.gha .ficha .cuota{font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;background:rgba(244,239,232,.92);color:var(--ink)}
+.gha .ficha h2{font-family:"GHBodoni";font-weight:500;font-size:clamp(30px,3vw,40px);line-height:1;letter-spacing:-.01em;margin-bottom:6px}
+.gha .ficha p{color:var(--mut);font-size:14px}
+.gha .segs{display:flex;gap:5px;margin-top:16px}
+.gha .segs i{flex:1;height:5px;border-radius:9px;background:var(--todo);overflow:hidden;position:relative}
+.gha .segs i.ok{background:var(--ok)} .gha .segs i.wait{background:linear-gradient(90deg,var(--wait),rgba(255,196,107,.35))}
+.gha .segs i.wait::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:gha-barrido 2.2s infinite}
+@keyframes gha-barrido{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.gha .ficha .ir{position:absolute;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:var(--txt);color:var(--ink);transform:scale(.6) rotate(-45deg);opacity:0;transition:.5s var(--ease)}
+.gha .ficha:hover .ir{transform:none;opacity:1}
+
+/* ---------- restaurante ---------- */
+.gha .volver{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:18px;padding:8px 14px 8px 10px;border-radius:99px;border:1px solid var(--line)}
+.gha .volver:hover{color:var(--txt);border-color:var(--line2)}
+.gha .heroe{position:relative;border-radius:calc(var(--r) + 6px);overflow:hidden;min-height:clamp(320px,52vh,520px);display:flex;align-items:flex-end;border:1px solid var(--line2);isolation:isolate}
+.gha .heroe>img,.gha .heroe>.sin-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:gha-kenburns 22s ease-in-out infinite alternate}
+.gha .heroe>.sin-foto{background:radial-gradient(circle at 25% 25%,rgba(255,122,61,.45),transparent 55%),radial-gradient(circle at 85% 85%,rgba(255,196,107,.3),transparent 50%),#14100e}
+@keyframes gha-kenburns{from{transform:scale(1.05)}to{transform:scale(1.18) translate(-2%,-2%)}}
+.gha .heroe::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,9,13,.92) 0%,rgba(8,9,13,.55) 45%,rgba(8,9,13,.1) 100%),linear-gradient(0deg,rgba(8,9,13,.85),transparent 50%)}
+.gha .heroe .cont{padding:clamp(22px,4vw,48px);max-width:760px}
+.gha .heroe h1{font-family:"GHBodoni";font-weight:500;font-size:clamp(44px,7vw,96px);line-height:.92;letter-spacing:-.02em;margin:14px 0 12px}
+.gha .heroe h1 .pal{display:inline-block;white-space:nowrap}
+.gha .heroe h1 .l{display:inline-block;opacity:0;transform:translateY(60%) rotate(4deg);animation:gha-letra .9s var(--ease) forwards}
+@keyframes gha-letra{to{opacity:1;transform:none}}
+.gha .heroe p{color:var(--mut);font-size:clamp(15px,1.4vw,18px)}
+.gha .datos{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.gha .datos div{padding:10px 14px;border-radius:14px;background:rgba(8,9,13,.5);backdrop-filter:blur(10px);border:1px solid var(--line2)}
+.gha .datos b{display:block;font-size:17px} .gha .datos span{font-size:12px;color:var(--mut)}
+
+.gha .pestanas{position:sticky;top:88px;z-index:10;display:flex;gap:4px;margin:26px 0 22px;padding:5px;border-radius:99px;border:1px solid var(--line);
+  background:rgba(8,9,13,.6);backdrop-filter:blur(16px);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.gha .pestanas button{position:relative;z-index:1;padding:11px 20px;border-radius:99px;font-weight:600;font-size:15px;color:var(--mut);white-space:nowrap;transition:color .35s}
+.gha .pestanas button.on{color:var(--ink)}
+.gha .pestanas .pastilla{position:absolute;z-index:0;top:5px;bottom:5px;border-radius:99px;background:var(--txt);transition:left .5s var(--ease),width .5s var(--ease)}
+
+.gha .panel{animation:gha-entra .7s var(--ease)}
+@keyframes gha-entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.gha .aparece{opacity:0;transform:translateY(24px);animation:gha-entra .8s var(--ease) forwards}
+
+/* servicios */
+.gha .servicios{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.gha .serv{position:relative;padding:22px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));overflow:hidden}
+.gha .serv::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;filter:blur(30px);opacity:.35;background:currentColor}
+.gha .serv.ok{color:var(--ok)} .gha .serv.wait{color:var(--wait)} .gha .serv.todo{color:var(--dim)}
+.gha .serv .ico{font-size:28px;margin-bottom:16px;filter:saturate(1.1)}
+.gha .serv h3{color:var(--txt);font-size:19px;font-weight:700;margin-bottom:6px}
+.gha .serv p{color:var(--mut);font-size:14px;line-height:1.45;min-height:40px}
+.gha .serv .estado{margin-top:16px}
+.gha .serv .anillo{position:absolute;right:20px;top:20px;width:46px;height:46px}
+.gha .serv .anillo circle{fill:none;stroke-width:4}
+.gha .serv .anillo .fondo{stroke:rgba(255,255,255,.08)}
+.gha .serv .anillo .val{stroke:currentColor;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;stroke-dasharray:126;stroke-dashoffset:126;transition:stroke-dashoffset 1.4s var(--ease) .2s}
+
+/* enlaces */
+.gha .enlaces{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.gha .enl{display:flex;align-items:center;gap:16px;padding:18px 18px 18px 16px;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,255,255,.03);transition:.4s var(--ease)}
+.gha .enl:hover{transform:translateY(-4px);border-color:rgba(255,196,107,.4);background:rgba(255,196,107,.06)}
+.gha .enl .ico{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.06)}
+.gha .enl b{display:block;font-size:17px}
+.gha .enl>div{min-width:0}
+.gha .enl .url{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gha .enl .flecha{margin-left:auto;color:var(--dim);transition:.4s var(--ease)}
+.gha .enl:hover .flecha{color:var(--gold);transform:translate(3px,-3px)}
+.gha .enl.local .url::after{content:" · en tu ordenador";color:var(--gold)}
+
+/* caso de éxito */
+.gha .metricas{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));margin-bottom:28px}
+.gha .met{padding:20px;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.gha .met span{font-size:13px;color:var(--mut)}
+.gha .met b{display:flex;align-items:baseline;gap:10px;font-family:"GHBodoni";font-weight:500;font-size:44px;line-height:1.1;margin-top:6px}
+.gha .met b small{font-family:"GHHanken";font-size:13px;font-weight:700;color:var(--ok)}
+.gha .met .antes{font-size:13px;color:var(--dim)}
+.gha .met svg{width:100%;height:44px;margin-top:10px}
+.gha .met svg path{fill:none;stroke:var(--ember);stroke-width:2.2;stroke-dasharray:400;stroke-dashoffset:400;animation:gha-traza 1.8s var(--ease) .3s forwards}
+.gha .met svg .area{fill:url(#deg);stroke:none;opacity:0;animation:gha-fundir 1s .9s forwards}
+@keyframes gha-traza{to{stroke-dashoffset:0}} @keyframes gha-fundir{to{opacity:1}}
+.gha .linea{position:relative;display:grid;gap:22px;padding-left:34px}
+.gha .linea::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--ember),var(--gold),transparent)}
+.gha .hito{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.gha .hito::before{content:"";position:absolute;left:-29px;top:50%;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--ember);transform:translateY(-50%);box-shadow:0 0 16px var(--ember)}
+.gha .hito img,.gha .hito .hueco{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
+.gha .hito .hueco{display:grid;place-items:center;border:1.5px dashed var(--line2);color:var(--dim);font-size:14px;text-align:center;padding:10px}
+.gha .hito time{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.gha .hito h4{font-family:"GHBodoni";font-weight:500;font-size:28px;line-height:1.05;margin:6px 0 8px}
+.gha .hito p{color:var(--mut);font-size:14px;line-height:1.5}
+.gha .comparar{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/7;margin-bottom:28px;border:1px solid var(--line2);user-select:none;touch-action:none}
+.gha .comparar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gha .comparar .antes-img{filter:grayscale(1) brightness(.55) contrast(.9);clip-path:inset(0 calc(100% - var(--c,50%)) 0 0)}
+.gha .comparar .mango{position:absolute;top:0;bottom:0;left:var(--c,50%);width:2px;background:var(--txt);cursor:ew-resize}
+.gha .comparar .mango::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--txt);color:var(--ink);font-weight:800}
+.gha .comparar .et{position:absolute;bottom:14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(8,9,13,.6);backdrop-filter:blur(8px)}
+
+/* ajustes */
+.gha .ajustes{display:grid;gap:14px;max-width:760px}
+.gha .aj{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.gha .aj b{display:block;font-size:16px} .gha .aj span{font-size:13px;color:var(--mut)}
+.gha .aj .der{margin-left:auto}
+.gha .interr{width:50px;height:30px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;transition:.35s}
+.gha .interr::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--txt);transition:.35s var(--ease)}
+.gha .interr.on{background:var(--ok)} .gha .interr.on::after{left:23px}
+.gha .ocultos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gha .ocultos span{font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid var(--line2);color:var(--mut);text-decoration:line-through}
+.gha h3.sec{font-family:"GHBodoni";font-weight:500;font-size:clamp(26px,3vw,36px);margin:4px 0 16px}
+.gha .nota{font-size:13px;color:var(--dim);margin-top:10px}
+
+@media (max-width:640px){
+.gha .barra nav a{padding:8px 12px}
+.gha .marca small{display:none}
+.gha .hito{grid-template-columns:1fr}
+.gha .comparar{aspect-ratio:4/3}
+.gha .pestanas{top:84px}
+.gha .pestanas button{padding:10px 14px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.gha *{animation:none!important;transition:none!important}.gha .ficha{opacity:1;transform:none}.gha .heroe h1 .l{opacity:1;transform:none}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+
+.gha .gha-main,.gha .barra{position:relative;z-index:2}
+.gha .barra{position:sticky}
+.gha .cargando{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+.gha .viejas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gha .viejas a{font-size:13px;padding:7px 12px;border-radius:99px;border:1px solid var(--line2);color:var(--txt)}
+.gha .viejas a:hover{border-color:var(--gold)}
+.gha .sinmet{padding:22px;border-radius:var(--r);border:1.5px dashed var(--line2);color:var(--mut);margin-bottom:28px}
+/* Por encima de los estilos generales del panel (fondo claro y títulos oscuros) */
+.gha.gha .gha-main{background:transparent}
+.gha.gha :where(h1,h2,h3,h4){color:inherit}
