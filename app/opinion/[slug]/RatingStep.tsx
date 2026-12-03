@@ -8,6 +8,7 @@ export default function RatingStep({
   config,
   rating,
   hoverRating,
+  toGoogle,
   onRatingChange,
   onHoverRatingChange,
   onContinue,
@@ -15,6 +16,7 @@ export default function RatingStep({
   config: PublicConfig;
   rating: number;
   hoverRating: number;
+  toGoogle: boolean;
   onRatingChange: (value: number) => void;
   onHoverRatingChange: (value: number) => void;
   onContinue: () => void;
@@ -100,13 +102,13 @@ export default function RatingStep({
           boxShadow: rating ? `0 18px 40px ${config.color_primary}35` : undefined,
         }}
       >
-        Continuar
+        {toGoogle ? "Escribir mi reseña en Google" : "Continuar"}
         <ArrowRight className="h-5 w-5" />
       </button>
 
       <div className="mt-5 flex items-center justify-center gap-2 text-xs font-medium text-[#3b241f]/45">
         <ShieldCheck className="h-4 w-4" style={{ color: config.color_primary }} />
-        Tu opinión llega directamente al restaurante
+        {toGoogle ? "Tu reseña se publica en Google con tu cuenta" : "Tu opinión llega directamente al restaurante"}
       </div>
     </div>
   );

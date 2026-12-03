@@ -221,6 +221,7 @@ export default function OpinionExperienceV2({ slug }: { slug: string }) {
       !submissionToken ||
       hasOpenedGoogle ||
       !config.auto_open_google ||
+      rating <= (config.low_rating_threshold ?? 3) ||
       (comment.trim() && copyState === "failed")
     ) {
       return;
@@ -277,11 +278,36 @@ export default function OpinionExperienceV2({ slug }: { slug: string }) {
         rating: value,
       });
     }
+    if (goesToGoogle(value)) redirectToGoogle(value);
+  }
+
+  // Por encima del umbral (4 y 5 por defecto) se va a Google sin escribir aquí.
+  function goesToGoogle(value: number) {
+    if (!config?.google_review_url) return false;
+    return value > Math.max(1, Math.min(5, config.low_rating_threshold ?? 3));
+  }
+
+  function redirectToGoogle(value: number) {
+    if (!config) return;
+    if (submissionToken) {
+      trackPublicEvent({
+        slug,
+        token: submissionToken,
+        event: "google_opened",
+        origin,
+        rating: value,
+      });
+    }
+    window.location.assign(config.google_review_url);
   }
 
   function continueToDetails() {
     if (!rating) {
       setError("Selecciona una valoración antes de continuar.");
+      return;
+    }
+    if (goesToGoogle(rating)) {
+      redirectToGoogle(rating);
       return;
     }
     setError(null);
@@ -520,6 +546,7 @@ export default function OpinionExperienceV2({ slug }: { slug: string }) {
                 config={config}
                 rating={rating}
                 hoverRating={hoverRating}
+                toGoogle={goesToGoogle(rating)}
                 onRatingChange={selectRating}
                 onHoverRatingChange={setHoverRating}
                 onContinue={continueToDetails}
