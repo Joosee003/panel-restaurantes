@@ -13,10 +13,9 @@ type Vista = { tipo: "inicio" } | { tipo: "cliente"; id: string } | { tipo: "aju
 const CLASE: Record<EstadoServicio, string> = { ok: "e-ok", wait: "e-wait", todo: "e-todo" };
 const TEXTO: Record<EstadoServicio, string> = { ok: "Entregado", wait: "En marcha", todo: "Por empezar" };
 const PANTALLAS_ANTES = [
-  ["/admin/restaurantes", "Restaurantes (antes)"],
+  ["/admin/onboarding-restaurante", "Añadir restaurante"],
   ["/admin/webs", "Webs"],
   ["/admin/control", "Todos juntos"],
-  ["/admin/onboarding-restaurante", "Puesta en marcha"],
   ["/admin/herramientas", "Herramientas"],
 ] as const;
 
@@ -191,6 +190,13 @@ function Cliente({ r }: { r: ClienteAdmin }) {
   const barra = useRef<HTMLDivElement>(null);
   const [pastilla, setPastilla] = useState<CSSProperties>({});
   const [anillos, setAnillos] = useState(false);
+  const [grande, setGrande] = useState<string | null>(null);
+  useEffect(() => {
+    if (!grande) return;
+    const fuera = (e: KeyboardEvent) => { if (e.key === "Escape") setGrande(null); };
+    window.addEventListener("keydown", fuera);
+    return () => window.removeEventListener("keydown", fuera);
+  }, [grande]);
   useEffect(() => {
     const b = barra.current?.querySelector<HTMLButtonElement>(`button[data-p="${pest}"]`);
     if (b) setPastilla({ left: b.offsetLeft, width: b.offsetWidth });
@@ -258,34 +264,55 @@ function Cliente({ r }: { r: ClienteAdmin }) {
         )}
         {pest === "exito" && (
           <>
-            {r.antes && r.ahora && <Comparar antes={r.antes} ahora={r.ahora} />}
-            <h3 className="sec">Cómo ha mejorado</h3>
-            {r.metricas.length ? (
-              <div className="metricas">
-                {r.metricas.map((m, i) => (
-                  <div key={i} className="met aparece" style={{ animationDelay: `${i * 80}ms` }}>
-                    <span>{m.nombre}</span>
-                    <b>{m.ahora} <small>{m.cambio}</small></b>
-                    <div className="antes">Al empezar: {m.antes}</div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="sinmet aparece">Aún sin medir. Aquí saldrán la nota en Google, las reseñas, las visitas y las reservas, comparadas con cuando empezamos.</div>
-            )}
-            <h3 className="sec">Fotos en el tiempo</h3>
-            <div className="linea">
-              {r.hitos.map((h, i) => (
-                <div key={i} className="hito aparece" style={{ animationDelay: `${i * 90}ms` }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {h.foto ? <img src={h.foto} alt="" /> : <div className="hueco">Foto pendiente</div>}
-                  <div><time>{h.fecha}</time><h4>{h.titulo}</h4><p>{h.nota}</p></div>
+            <h3 className="sec">Cómo va</h3>
+            <div className="metricas">
+              {r.exito.metricas.map((m, i) => (
+                <div key={i} className={`met aparece ${m.ahora === null ? "pend" : ""}`} style={{ animationDelay: `${i * 70}ms` }}>
+                  <span>{m.nombre}</span>
+                  <b>{m.ahora ?? "—"}</b>
+                  <div className="cuando">{m.ahora === null ? "" : "A "}{m.fechaAhora}</div>
+                  <div className="antes">Al empezar: <strong>{m.antes}</strong> · {m.fechaAntes}</div>
+                  {m.nota && <div className="nota">{m.nota}</div>}
                 </div>
               ))}
             </div>
+            {r.exito.apartados.map((ap, n) => {
+              const conFoto = ap.fotos.filter((f) => f.foto);
+              const pri = conFoto[0], ult = conFoto[conFoto.length - 1];
+              return (
+                <div key={n} className="apartado">
+                  <h3 className="sec"><span className="ico-sec">{ap.icono}</span>{ap.titulo}</h3>
+                  {pri && ult && pri !== ult && pri.fecha !== ult.fecha && <Comparar antes={pri.foto!} ahora={ult.foto!} />}
+                  <div className="linea">
+                    {ap.fotos.map((f, i) => (
+                      <div key={i} className={`hito aparece ${f.foto ? "" : "sin"}`} style={{ animationDelay: `${i * 90}ms` }}>
+                        {f.foto
+                          ? <button className="ver-foto" onClick={() => setGrande(f.foto)} aria-label="Ver en grande">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={f.foto} alt="" loading="lazy" />
+                            </button>
+                          : <div className="hueco">Sin foto de este momento</div>}
+                        <div><time>{f.fecha}</time><p>{f.nota}</p></div>
+                      </div>
+                    ))}
+                    <div className="hito siguiente sin aparece" style={{ animationDelay: `${ap.fotos.length * 90}ms` }}>
+                      <div className="hueco">Próxima captura</div>
+                      <div><time>Más adelante</time><p>Se añade aquí para ver cómo cambia con el tiempo.</p></div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </>
         )}
       </div>
+      {grande && (
+        <div className="grande" onClick={() => setGrande(null)} role="dialog" aria-modal="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={grande} alt="" />
+          <button aria-label="Cerrar">✕</button>
+        </div>
+      )}
     </>
   );
 }
@@ -305,8 +332,8 @@ function Ajustes({ ocultos }: { ocultos: string[] }) {
         </div>
         <div className="aj aparece" style={{ animationDelay: "60ms" }}>
           <div style={{ width: "100%" }}>
-            <b>Pantallas de antes</b>
-            <span>Alta de restaurantes, invitaciones, webs y herramientas.</span>
+            <b>Herramientas</b>
+            <span>Alta de restaurantes, webs y utilidades del panel.</span>
             <div className="viejas">{PANTALLAS_ANTES.map(([h, t]) => <Link key={h} href={h}>{t}</Link>)}</div>
           </div>
         </div>

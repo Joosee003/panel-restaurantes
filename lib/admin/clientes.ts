@@ -7,6 +7,17 @@ import "server-only";
 
 export type EstadoServicio = "ok" | "wait" | "todo";
 
+export type Metrica = {
+  nombre: string;
+  antes: string;
+  fechaAntes: string;
+  ahora: string | null;
+  fechaAhora: string;
+  nota?: string;
+};
+
+export type FotoFechada = { fecha: string; nota: string; foto: string | null };
+
 export type ClienteAdmin = {
   id: string;
   nombre: string;
@@ -26,13 +37,17 @@ export type ClienteAdmin = {
     avance: number;
   }[];
   enlaces: { icono: string; nombre: string; url: string; local?: boolean }[];
-  hitos: { fecha: string; titulo: string; nota: string; foto: string | null }[];
-  antes: string | null;
-  ahora: string | null;
-  metricas: { nombre: string; ahora: string; antes: string; cambio: string }[];
+  /** Nombre exacto en la plataforma (tabla restaurantes) para enlazar su panel, si lo tiene. */
+  plataforma?: string;
+  exito: {
+    metricas: Metrica[];
+    apartados: { icono: string; titulo: string; fotos: FotoFechada[] }[];
+  };
 };
 
 const F = "/gh-admin/fotos";
+const X = "/gh-admin/exito";
+const HOY = "3 dic 2026";
 
 export const OCULTOS = [
   "New Talgo",
@@ -65,14 +80,25 @@ export const CLIENTES: ClienteAdmin[] = [
       { icono: "🧾", nombre: "Panel", url: "http://localhost:4500/panel", local: true },
       { icono: "📍", nombre: "Google Maps", url: "https://www.google.com/maps/search/?api=1&query=36.09945297241211%2C-5.446557521820068" },
     ],
-    hitos: [
-      { fecha: "28 nov 2026", titulo: "Empezamos", nota: "El club no tenía web ni ficha propia en Google.", foto: null },
-      { fecha: "1 dic 2026", titulo: "Ficha de Google creada", nota: "Con datos y 18 fotos del sitio y de la brasa.", foto: `${F}/getares-parrillada.webp` },
-      { fecha: "3 dic 2026", titulo: "Web y reservas montadas", nota: "Carta y días confirmados. Lista para publicar.", foto: `${F}/getares-arroz.webp` },
-    ],
-    antes: null,
-    ahora: null,
-    metricas: [],
+    exito: {
+      metricas: [
+        { nombre: "Ficha en Google", antes: "No existía", fechaAntes: "28 nov", ahora: "Creada", fechaAhora: HOY, nota: "18 fotos subidas. Falta que Google la verifique con el vídeo" },
+        { nombre: "Reseñas en Google", antes: "0", fechaAntes: "28 nov", ahora: "0", fechaAhora: HOY, nota: "Empiezan cuando la ficha esté verificada" },
+        { nombre: "Visitas a la web", antes: "0", fechaAntes: "28 nov · sin web", ahora: "0", fechaAhora: HOY + " · sin publicar" },
+        { nombre: "Reservas desde la web", antes: "0", fechaAntes: "28 nov", ahora: "0", fechaAhora: HOY + " · sin publicar" },
+      ],
+      apartados: [
+        { icono: "📍", titulo: "Ficha de Google", fotos: [
+          { fecha: "28 nov 2026", nota: "El club no tenía ficha propia en Google.", foto: null },
+          { fecha: "1 dic 2026", nota: "Ficha creada con sus datos y 18 fotos (esta es una de ellas). Aún no sale en Maps: falta el vídeo de verificación.", foto: `${F}/getares-parrillada.webp` },
+        ] },
+        { icono: "🌐", titulo: "Web y reservas", fotos: [
+          { fecha: "28 nov 2026", nota: "Sin web propia.", foto: null },
+          { fecha: HOY, nota: "Web montada con su carta y sus días, en local.", foto: `${X}/getares-web-2026-12-03.webp` },
+          { fecha: HOY, nota: "Reservas online funcionando en local.", foto: `${X}/getares-reservas-2026-12-03.webp` },
+        ] },
+      ],
+    },
   },
   {
     id: "fogon",
@@ -101,14 +127,26 @@ export const CLIENTES: ClienteAdmin[] = [
       { icono: "📸", nombre: "Instagram", url: "https://www.instagram.com/elfog.ondominicano/" },
       { icono: "🎵", nombre: "TikTok", url: "https://www.tiktok.com/@el.fogn.dominican0" },
     ],
-    hitos: [
-      { fecha: "1 dic 2026", titulo: "Empezamos", nota: "Recién abierto. Sin web ni redes cuidadas.", foto: `${F}/fogon-neon.jpg` },
-      { fecha: "3 dic 2026", titulo: "Ficha de Google al día", nota: "Fotos nuevas, novedad de diciembre y 25 reseñas respondidas.", foto: `${F}/fogon-mofongo.webp` },
-      { fecha: "Siguiente", titulo: "Web publicada", nota: "Aquí irá la captura cuando se publique.", foto: null },
-    ],
-    antes: `${F}/fogon-neon.jpg`,
-    ahora: `${F}/fogon-bandera.webp`,
-    metricas: [],
+    exito: {
+      metricas: [
+        { nombre: "Nota en Google", antes: "4,8", fechaAntes: "3 dic", ahora: "4,8", fechaAhora: HOY },
+        { nombre: "Reseñas en Google", antes: "27", fechaAntes: "3 dic", ahora: "27", fechaAhora: HOY },
+        { nombre: "Reseñas respondidas", antes: "2 de 27", fechaAntes: "3 dic, antes de responder", ahora: "27 de 27", fechaAhora: HOY, nota: "25 respuestas publicadas con tu okey" },
+        { nombre: "Interacciones con la ficha", antes: "164", fechaAntes: "3 dic", ahora: null, fechaAhora: "próxima medida", nota: "Llamadas, rutas y visitas desde Google" },
+        { nombre: "Visitas a la web", antes: "0", fechaAntes: "1 dic · sin web", ahora: "0", fechaAhora: HOY + " · sin publicar" },
+        { nombre: "Reservas desde la web", antes: "0", fechaAntes: "1 dic", ahora: "0", fechaAhora: HOY + " · sin publicar" },
+      ],
+      apartados: [
+        { icono: "📍", titulo: "Ficha de Google", fotos: [
+          { fecha: HOY, nota: "4,8 con 27 reseñas, todas respondidas, y novedad de diciembre.", foto: `${X}/fogon-google-2026-12-03.webp` },
+        ] },
+        { icono: "🌐", titulo: "Web y carta", fotos: [
+          { fecha: "1 dic 2026", nota: "Sin web ni carta digital.", foto: null },
+          { fecha: HOY, nota: "Portada «Se enciende el Fogón», en local.", foto: `${X}/fogon-web-2026-12-03.webp` },
+          { fecha: HOY, nota: "Carta digital en borrador.", foto: `${X}/fogon-carta-2026-12-03.webp` },
+        ] },
+      ],
+    },
   },
   {
     id: "esther",
@@ -128,12 +166,22 @@ export const CLIENTES: ClienteAdmin[] = [
       { icono: "🌐", nombre: "Web", url: "http://localhost:4502/", local: true },
       { icono: "📍", nombre: "Google Maps", url: "https://maps.app.goo.gl/Kj4xd36XALFG92zD6" },
     ],
-    hitos: [
-      { fecha: "30 nov 2026", titulo: "Primer contacto", nota: "Cocina asturiana casera. Aún sin fotos propias.", foto: `${F}/esther-cachopo.webp` },
-    ],
-    antes: null,
-    ahora: null,
-    metricas: [],
+    exito: {
+      metricas: [
+        { nombre: "Nota en Google", antes: "4,9", fechaAntes: "3 dic", ahora: "4,9", fechaAhora: HOY },
+        { nombre: "Reseñas en Google", antes: "13", fechaAntes: "3 dic", ahora: "13", fechaAhora: HOY },
+        { nombre: "Visitas a la web", antes: "0", fechaAntes: "30 nov · sin web", ahora: "0", fechaAhora: HOY + " · propuesta" },
+      ],
+      apartados: [
+        { icono: "📍", titulo: "Ficha de Google", fotos: [
+          { fecha: HOY, nota: "4,9 con 13 reseñas. Sin fotos propias ni web en la ficha.", foto: `${X}/esther-google-2026-12-03.webp` },
+        ] },
+        { icono: "🌐", titulo: "Web", fotos: [
+          { fecha: "30 nov 2026", nota: "Sin web.", foto: null },
+          { fecha: HOY, nota: "Portada de la propuesta, en local.", foto: `${X}/esther-web-2026-12-03.webp` },
+        ] },
+      ],
+    },
   },
   {
     id: "bodegon",
@@ -156,12 +204,21 @@ export const CLIENTES: ClienteAdmin[] = [
       { icono: "🌐", nombre: "Su web de ahora", url: "https://www.asadorelbodegon.com/" },
       { icono: "📍", nombre: "Google Maps", url: "https://maps.app.goo.gl/iLdKAkpWRKmpQPEX8" },
     ],
-    hitos: [
-      { fecha: "2 dic 2026", titulo: "Empezamos", nota: "Falta la primera foto del local.", foto: null },
-    ],
-    antes: null,
-    ahora: null,
-    metricas: [],
+    exito: {
+      metricas: [
+        { nombre: "Nota en Google", antes: "4,8", fechaAntes: "3 dic", ahora: "4,8", fechaAhora: HOY },
+        { nombre: "Reseñas en Google", antes: "232", fechaAntes: "3 dic", ahora: "232", fechaAhora: HOY },
+        { nombre: "Reservas desde la web", antes: "Sin medir", fechaAntes: "su web actual", ahora: null, fechaAhora: "con la web nueva" },
+      ],
+      apartados: [
+        { icono: "📍", titulo: "Ficha de Google", fotos: [
+          { fecha: HOY, nota: "Así está al empezar: 4,8 con 232 reseñas.", foto: `${X}/bodegon-google-2026-12-03.webp` },
+        ] },
+        { icono: "🌐", titulo: "Web", fotos: [
+          { fecha: HOY, nota: "Su web antes de GastroHelp (no la hemos hecho nosotros).", foto: `${X}/bodegon-web-2026-12-03.webp` },
+        ] },
+      ],
+    },
   },
   {
     id: "hispanos",
@@ -182,12 +239,22 @@ export const CLIENTES: ClienteAdmin[] = [
       { icono: "📍", nombre: "Google Maps", url: "https://maps.app.goo.gl/7yQWWwVW6nxZz4NbA" },
       { icono: "📸", nombre: "Instagram", url: "https://www.instagram.com/hispanos_grill/" },
     ],
-    hitos: [
-      { fecha: "sep 2026", titulo: "Empezamos", nota: "Falta la captura de su ficha de Google al empezar.", foto: null },
-      { fecha: "Hoy", titulo: "Así está ahora", nota: "Falta una captura de su ficha de hoy para comparar.", foto: null },
-    ],
-    antes: null,
-    ahora: null,
-    metricas: [],
+    plataforma: "Hispanos Grill",
+    exito: {
+      metricas: [
+        { nombre: "Nota en Google", antes: "Sin medir", fechaAntes: "sep 2026", ahora: "4,1", fechaAhora: HOY },
+        { nombre: "Reseñas en Google", antes: "Sin medir", fechaAntes: "sep 2026", ahora: "376", fechaAhora: HOY },
+        { nombre: "Opiniones por WhatsApp", antes: "0", fechaAntes: "sep 2026", ahora: "14", fechaAhora: "últimos 30 días", nota: "Valoración media 4,5 en el panel" },
+      ],
+      apartados: [
+        { icono: "📍", titulo: "Ficha de Google", fotos: [
+          { fecha: "sep 2026", nota: "No se guardó captura al empezar.", foto: null },
+          { fecha: HOY, nota: "4,1 con 376 reseñas.", foto: `${X}/hispanos-google-2026-12-03.webp` },
+        ] },
+        { icono: "🌐", titulo: "Su web", fotos: [
+          { fecha: HOY, nota: "Su web (no la llevamos nosotros).", foto: `${X}/hispanos-web-2026-12-03.webp` },
+        ] },
+      ],
+    },
   },
 ];

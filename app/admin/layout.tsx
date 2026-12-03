@@ -119,7 +119,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     <div className="agency-app">
       <nav className="agency-nav" aria-label="GastroHelp interno">
         <div className="agency-logo-row">
-          <Link className="agency-logo" href="/admin/restaurantes">
+          <Link className="agency-logo" href="/admin">
             <span className="agency-logo-mark">g.</span>GastroHelp
           </Link>
           <button
@@ -135,7 +135,8 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           <div className="agency-nav-links">
             {[
               {
-                href: "/admin/restaurantes",
+                href: "/admin",
+                activo: "/admin/restaurantes",
                 label: "Restaurantes",
                 icon: Store,
               },
@@ -164,7 +165,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                 key={item.href}
                 href={item.href}
                 aria-current={
-                  pathname.startsWith(item.href) ? "page" : undefined
+                  pathname.startsWith("activo" in item && item.activo ? item.activo : item.href) ? "page" : undefined
                 }
               >
                 <item.icon size={17} />

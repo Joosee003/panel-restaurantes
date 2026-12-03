@@ -76,7 +76,7 @@ export default function SelectRestaurantPage() {
           <Link href="/reputacion/seleccionar" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-5 text-sm font-black transition hover:bg-white/15">
             <Star className="h-4 w-4" /> Ir a reputación
           </Link>
-          <Link href="/admin/restaurantes" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-5 text-sm font-black transition hover:bg-white/15">
+          <Link href="/admin" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-5 text-sm font-black transition hover:bg-white/15">
             <Settings2 className="h-4 w-4" /> Administración
           </Link>
         </div>

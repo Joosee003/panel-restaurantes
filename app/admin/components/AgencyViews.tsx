@@ -763,7 +763,7 @@ export function RestaurantWorkspace({
   };
   return (
     <div className="agency-content">
-      <Link href="/admin/restaurantes" className="agency-back">
+      <Link href="/admin" className="agency-back">
         Restaurantes
         <ChevronRight size={14} />
         Seguimiento

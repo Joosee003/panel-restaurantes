@@ -44,7 +44,7 @@ export default function AgencyRestaurantContext({ children }: { children: ReactN
 
   function leave() {
     returnToAgency();
-    router.push("/admin/restaurantes");
+    router.push("/admin");
     router.refresh();
   }
   if (result.key !== key) return <div className={styles.state} role="status">Comprobando contexto del restaurante…</div>;

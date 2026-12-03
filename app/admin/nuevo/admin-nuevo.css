@@ -136,7 +136,7 @@
 .gha .enl.local .url::after{content:" · en tu ordenador";color:var(--gold)}
 
 /* caso de éxito */
-.gha .metricas{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));margin-bottom:28px}
+.gha .metricas{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-bottom:28px}
 .gha .met{padding:20px;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,255,255,.03)}
 .gha .met span{font-size:13px;color:var(--mut)}
 .gha .met b{display:flex;align-items:baseline;gap:10px;font-family:"GHBodoni";font-weight:500;font-size:44px;line-height:1.1;margin-top:6px}
@@ -196,3 +196,24 @@
 /* Por encima de los estilos generales del panel (fondo claro y títulos oscuros) */
 .gha.gha .gha-main{background:transparent}
 .gha.gha :where(h1,h2,h3,h4){color:inherit}
+
+/* Caso de éxito por apartados */
+.gha .met .cuando{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:2px 0 10px}
+.gha .met .antes strong{color:var(--mut);font-weight:700}
+.gha .met .nota{margin-top:8px;font-size:13px;line-height:1.45;color:var(--mut)}
+.gha .met.pend b{color:var(--dim)}
+.gha .apartado{margin-bottom:40px}
+.gha .ico-sec{display:inline-grid;place-items:center;width:44px;height:44px;margin-right:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:22px;vertical-align:middle}
+.gha .hito.siguiente{background:transparent;border-style:dashed;opacity:.75}
+.gha .hito.siguiente::before{border-color:var(--line2);box-shadow:none}
+.gha .hito p{font-size:15px}
+.gha .ver-foto{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:16px;overflow:hidden}
+.gha .ver-foto img{transition:transform .5s var(--ease)}
+.gha .ver-foto:hover img{transform:scale(1.03)}
+.gha .grande{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:4vmin;background:rgba(8,6,5,.88);backdrop-filter:blur(6px);opacity:0;animation:gha-fundir .25s forwards;cursor:zoom-out}
+.gha .grande img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.gha .grande button{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.06);color:var(--cream,#f3e9dc);font-size:18px;cursor:pointer}
+.gha .hito.sin{grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+.gha .hito.sin .hueco{aspect-ratio:auto;height:96px}
+@media (max-width:720px){.gha .hito.sin{grid-template-columns:1fr}.gha .hito.sin .hueco{height:64px}}
+@media (max-width:420px){.gha .pestanas{gap:0}.gha .pestanas button{padding:10px 11px;font-size:13px}}

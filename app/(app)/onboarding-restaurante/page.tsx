@@ -24,7 +24,7 @@ export default function OnboardingRestauranteClienteBloqueado() {
               Volver al panel <ArrowRight size={16} />
             </Link>
             <Link
-              href="/admin/restaurantes"
+              href="/admin"
               className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-black text-slate-800 hover:bg-slate-50"
             >
               Ir al admin

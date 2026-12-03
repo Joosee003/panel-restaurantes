@@ -15,7 +15,7 @@ export default function NotFound() {
           <Link href="/dashboard" className="rounded-2xl bg-blue-700 px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-blue-800">
             Volver al panel
           </Link>
-          <Link href="/admin/restaurantes" className="rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-black text-slate-900 shadow-sm transition hover:bg-slate-50">
+          <Link href="/admin" className="rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-black text-slate-900 shadow-sm transition hover:bg-slate-50">
             Ir al admin
           </Link>
         </div>
