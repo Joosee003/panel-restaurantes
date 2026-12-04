@@ -5,19 +5,20 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/app/(app)/lib/supabaseClient";
 import type { ClienteAdmin, EstadoServicio } from "@/lib/admin/clientes";
+import { enTuPC } from "@/lib/admin/redPrivada";
 import "./admin-nuevo.css";
 
 type Datos = { clientes: ClienteAdmin[]; ocultos: string[] };
-type Vista = { tipo: "inicio" } | { tipo: "cliente"; id: string } | { tipo: "ajustes" };
+type Vista =
+  | { tipo: "inicio" }
+  | { tipo: "cliente"; id: string }
+  | { tipo: "ajustes" }
+  | { tipo: "paneles" }
+  | { tipo: "webs" }
+  | { tipo: "juntos" };
 
 const CLASE: Record<EstadoServicio, string> = { ok: "e-ok", wait: "e-wait", todo: "e-todo" };
 const TEXTO: Record<EstadoServicio, string> = { ok: "Entregado", wait: "En marcha", todo: "Por empezar" };
-const PANTALLAS_ANTES = [
-  ["/admin/onboarding-restaurante", "Añadir restaurante"],
-  ["/admin/webs", "Webs"],
-  ["/admin/control", "Todos juntos"],
-  ["/admin/herramientas", "Herramientas"],
-] as const;
 
 let cache: Datos | null = null;
 
@@ -77,6 +78,7 @@ function Inicio({ clientes }: { clientes: ClienteAdmin[] }) {
       <div className="titulo">
         <h1>Tus<br /><em>restaurantes</em></h1>
         <div className="resumen">
+          <a className="alta" href={`${enTuPC.altas}/#nuevo`} target="_blank" rel="noreferrer"><b>+</b><span>Dar de alta</span></a>
           <div><b>{clientes.length}</b><span>clientes</span></div>
           <div><b>{enMarcha}</b><span>en marcha</span></div>
           <div><b>{listos}</b><span>entregados</span></div>
@@ -277,6 +279,120 @@ function Cliente({ r }: { r: ClienteAdmin }) {
   );
 }
 
+const esFuera = (u: string) => /^https?:/.test(u);
+const abrir = (u: string, router: ReturnType<typeof useRouter>) => {
+  if (esFuera(u)) window.open(u, "_blank", "noopener,noreferrer");
+  else router.push(u);
+};
+const PANEL_DE = (r: ClienteAdmin) =>
+  r.panel?.startsWith("/opiniones") ? "Panel de reputación" : r.panel ? "Panel de reservas" : "Aún sin panel";
+const SIN_PANEL = (r: ClienteAdmin) =>
+  r.servicios.some((s) => /panel/i.test(s.nombre)) ? "Se activa cuando se entregue" : "No tiene panel contratado";
+
+function Paneles({ clientes }: { clientes: ClienteAdmin[] }) {
+  const router = useRouter();
+  return (
+    <>
+      <div className="titulo"><h1>Entrar en<br /><em>su panel</em></h1></div>
+      <section className="rejilla">
+        {clientes.map((r, i) => {
+          const ir = () => r.panel && abrir(r.panel, router);
+          return (
+            <article
+              key={r.id}
+              className={`ficha ver aparece ${r.panel ? "" : "apagada"}`}
+              style={{ animationDelay: `${i * 70}ms` }}
+              tabIndex={r.panel ? 0 : -1}
+              role="link"
+              aria-disabled={!r.panel}
+              aria-label={`${r.nombre}: ${PANEL_DE(r)}`}
+              onClick={ir}
+              onKeyDown={(e) => e.key === "Enter" && ir()}
+            >
+              <div className="foto"><Foto src={r.foto} letra={r.letra} /></div>
+              <div className="arriba">
+                <span className={`estado ${r.panel ? "e-ok" : "e-todo"}`}>{PANEL_DE(r)}</span>
+                {r.panel && esFuera(r.panel) && <span className="cuota">Tu PC</span>}
+              </div>
+              <div className="cont">
+                <h2>{r.nombre}</h2>
+                <p>{r.panel ? "Entrar" : SIN_PANEL(r)}</p>
+              </div>
+              {r.panel && <span className="ir"><Flecha /></span>}
+            </article>
+          );
+        })}
+      </section>
+    </>
+  );
+}
+
+function Webs({ clientes }: { clientes: ClienteAdmin[] }) {
+  return (
+    <>
+      <div className="titulo"><h1>Las <em>webs</em></h1></div>
+      <div className="filas">
+        {clientes.map((r, i) => {
+          const serv = r.servicios.find((s) => /^web/i.test(s.nombre));
+          const web = r.enlaces.find((e) => /web/i.test(e.nombre));
+          return (
+            <div key={r.id} className="fila aparece" style={{ animationDelay: `${i * 60}ms` }}>
+              <Foto src={r.foto} letra={r.letra} className="mini" />
+              <div className="txt">
+                <b>{r.nombre}</b>
+                <span>{serv ? serv.nota : "Su web es suya: no la hacemos nosotros."}</span>
+              </div>
+              <span className={`estado ${serv ? CLASE[serv.estado] : "e-todo"}`}>{serv ? TEXTO[serv.estado] : "No contratada"}</span>
+              {web ? (
+                <a className="boton" href={web.url} target="_blank" rel="noreferrer">
+                  {web.local ? "Abrir (tu PC)" : /ahora/i.test(web.nombre) ? "Ver la de ahora" : "Abrir"} <Flecha />
+                </a>
+              ) : <span className="boton off">Sin web</span>}
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function Juntos({ clientes }: { clientes: ClienteAdmin[] }) {
+  const todos = clientes.flatMap((r) => r.servicios);
+  const hechos = todos.filter((s) => s.estado === "ok").length;
+  const enMarcha = todos.filter((s) => s.estado === "wait").length;
+  return (
+    <>
+      <div className="titulo">
+        <h1>Todos<br /><em>juntos</em></h1>
+        <div className="resumen">
+          <div><b>{clientes.length}</b><span>clientes</span></div>
+          <div><b>{hechos}</b><span>servicios entregados</span></div>
+          <div><b>{enMarcha}</b><span>en marcha</span></div>
+          <div><b>{todos.length - hechos - enMarcha}</b><span>por empezar</span></div>
+        </div>
+      </div>
+      <div className="filas">
+        {clientes.map((r, i) => (
+          <Link key={r.id} href={`/admin/cliente/${r.id}`} className="fila junta aparece" style={{ animationDelay: `${i * 60}ms` }}>
+            <Foto src={r.foto} letra={r.letra} className="mini" />
+            <div className="txt">
+              <b>{r.nombre}</b>
+              <span className="chips">
+                {r.servicios.map((s, k) => <i key={k} className={`chip ${CLASE[s.estado]}`}>{s.nombre}</i>)}
+              </span>
+            </div>
+            <div className="cifras">
+              {r.exito.metricas.slice(0, 2).map((m, k) => (
+                <div key={k}><b>{m.ahora ?? m.antes}</b><span>{m.nombre}</span></div>
+              ))}
+            </div>
+          </Link>
+        ))}
+      </div>
+    </>
+  );
+}
+
 function Ajustes({ ocultos }: { ocultos: string[] }) {
   const router = useRouter();
   return (
@@ -291,13 +407,6 @@ function Ajustes({ ocultos }: { ocultos: string[] }) {
           </div>
         </div>
         <div className="aj aparece" style={{ animationDelay: "60ms" }}>
-          <div style={{ width: "100%" }}>
-            <b>Herramientas</b>
-            <span>Alta de restaurantes, webs y utilidades del panel.</span>
-            <div className="viejas">{PANTALLAS_ANTES.map(([h, t]) => <Link key={h} href={h}>{t}</Link>)}</div>
-          </div>
-        </div>
-        <div className="aj aparece" style={{ animationDelay: "120ms" }}>
           <div><b>Salir</b><span>Cerrar sesión en este dispositivo</span></div>
           <button className="der" style={{ color: "var(--ember)", fontWeight: 700 }} onClick={() => router.push("/logout")}>Salir</button>
         </div>
@@ -321,7 +430,7 @@ export default function AdminNuevo({ vista }: { vista: Vista }) {
         </Link>
         <nav>
           <Link href="/admin/inicio">Inicio</Link>
-          <Link href="/admin" className={vista.tipo !== "ajustes" ? "on" : ""}>Restaurantes</Link>
+          <Link href="/admin" className={vista.tipo === "inicio" || vista.tipo === "cliente" ? "on" : ""}>Restaurantes</Link>
           <Link href="/admin/ajustes" className={vista.tipo === "ajustes" ? "on" : ""}>Ajustes</Link>
         </nav>
       </header>
@@ -330,6 +439,9 @@ export default function AdminNuevo({ vista }: { vista: Vista }) {
           : !datos ? <div className="cargando">Cargando…</div>
           : vista.tipo === "inicio" ? <Inicio clientes={datos.clientes} />
           : vista.tipo === "ajustes" ? <Ajustes ocultos={datos.ocultos} />
+          : vista.tipo === "paneles" ? <Paneles clientes={datos.clientes} />
+          : vista.tipo === "webs" ? <Webs clientes={datos.clientes} />
+          : vista.tipo === "juntos" ? <Juntos clientes={datos.clientes} />
           : cliente ? <Cliente r={cliente} />
           : <div className="cargando"><Link className="volver" href="/admin">← Ese restaurante no está. Volver</Link></div>}
       </main>

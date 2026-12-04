@@ -1,2 +1,5 @@
-import { WebsHome } from "../components/WebsView";
-export default function WebsPage() { return <WebsHome/>; }
+import AdminNuevo from "../nuevo/AdminNuevo";
+
+export default function WebsPage() {
+  return <AdminNuevo vista={{ tipo: "webs" }} />;
+}

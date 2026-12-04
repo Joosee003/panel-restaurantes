@@ -1,2 +1,5 @@
-import { AgencyDashboard } from "../components/AgencyViews";
-export default function AgencyControlPage() { return <AgencyDashboard/>; }
+import AdminNuevo from "../nuevo/AdminNuevo";
+
+export default function TodosJuntosPage() {
+  return <AdminNuevo vista={{ tipo: "juntos" }} />;
+}

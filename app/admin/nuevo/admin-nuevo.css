@@ -223,3 +223,41 @@
   background:radial-gradient(ellipse 80% 55% at 50% -12%,rgba(47,107,255,.22),transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(47,107,255,.08),transparent 70%),var(--ink)}
 
 @media (max-width:520px){.gha .marca-txt{display:none}.gha .barra nav a{padding:8px 12px;font-size:13px}}
+
+/* ---------- dar de alta, paneles, webs y todos juntos ---------- */
+.gha .resumen .alta{display:flex;flex-direction:column;justify-content:center;padding:12px 18px;min-width:120px;border-radius:16px;
+  background:#1868F8;color:#fff;border:1px solid #1868F8;transition:transform .3s var(--ease),box-shadow .3s}
+.gha .resumen .alta b{font-family:"GHBodoni";font-size:34px;font-weight:500;line-height:1}
+.gha .resumen .alta span{font-size:12px;color:#fff;font-weight:700}
+.gha .resumen .alta:hover{transform:translateY(-3px);box-shadow:0 16px 34px -14px rgba(24,104,248,.8)}
+.gha .ficha.apagada{cursor:default;filter:grayscale(.7);opacity:.55!important}
+.gha .ficha.apagada:hover{box-shadow:none}
+.gha .filas{display:grid;gap:12px;max-width:1100px}
+.gha .fila{display:grid;grid-template-columns:64px 1fr auto auto;align-items:center;gap:18px;padding:14px 18px 14px 14px;border-radius:20px;
+  border:1px solid var(--line2);background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.012));transition:border-color .3s,transform .4s var(--ease)}
+.gha a.fila:hover{border-color:rgba(24,104,248,.6);transform:translateY(-2px)}
+.gha .fila .mini{width:64px;height:64px;border-radius:14px;object-fit:cover;position:relative;overflow:hidden}
+.gha .fila .sin-foto.mini{display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,rgba(24,104,248,.5),#070c18)}
+.gha .fila .sin-foto.mini span{font-family:"GHBodoni";font-style:italic;font-size:30px;color:rgba(255,255,255,.7)}
+.gha .fila .txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.gha .fila .txt b{font-size:18px;font-weight:700}
+.gha .fila .txt>span{font-size:14px;color:var(--mut);line-height:1.4}
+.gha .fila .boton{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;background:#fff;color:#04060b;font-weight:700;font-size:14px;white-space:nowrap;transition:background .3s,color .3s}
+.gha .fila .boton:hover{background:var(--gold)}
+.gha .fila .boton svg{width:15px;height:15px}
+.gha .fila .boton.off{background:transparent;color:var(--dim);border:1px solid var(--line2)}
+.gha .fila.junta{grid-template-columns:64px 1fr auto}
+.gha .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.gha .chip{font-style:normal;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid currentColor;opacity:.9}
+.gha .cifras{display:flex;gap:18px}
+.gha .cifras div{display:flex;flex-direction:column;align-items:flex-end;min-width:90px;text-align:right}
+.gha .cifras b{font-family:"GHBodoni";font-size:28px;font-weight:500;line-height:1}
+.gha .cifras span{font-size:12px;color:var(--mut)}
+@media (max-width:720px){
+  .gha .fila{grid-template-columns:52px 1fr;gap:12px}
+  .gha .fila .mini{width:52px;height:52px}
+  .gha .fila .estado,.gha .fila .boton{grid-column:2;justify-self:start}
+  .gha .fila.junta{grid-template-columns:52px 1fr}
+  .gha .cifras{grid-column:1/-1;justify-content:flex-start}
+  .gha .cifras div{align-items:flex-start;text-align:left;min-width:0}
+}

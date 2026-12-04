@@ -1,17 +1,7 @@
 // Mapa del Inicio de GastroHelp: cada zona y sus accesos.
+import { enTuPC } from "@/lib/admin/redPrivada";
 
-/**
- * Dirección base de la red privada (Tailscale) del PC de captación.
- * Es la única que hay que cambiar si cambia el equipo o la red.
- * Captación sale por https (443) y los documentos por el puerto 8443.
- */
-export const RED_PRIVADA =
-  process.env.NEXT_PUBLIC_GH_RED_PRIVADA || "https://desktop-oh2pelc.tail3e9e99.ts.net";
-
-const CAPTACION = RED_PRIVADA;
-const DOCUMENTOS = `${RED_PRIVADA}:8443`;
-
-export type Donde = "panel" | "red" | "pc" | "web";
+export type Donde = "panel" | "red" | "web";
 
 export type Acceso = {
   id: string;
@@ -26,18 +16,17 @@ export type Acceso = {
   vivo?: "clientes";
   /** Atajos dentro de la misma herramienta. */
   atajos?: { nombre: string; href: string }[];
-  /** En vez de abrir, copia este texto (comandos del PC). */
-  copiar?: string;
 };
 
 export type Zona = { id: string; titulo: string; accesos: Acceso[] };
 
 export const DONDE: Record<Donde, string> = {
   panel: "Panel",
-  red: "Red privada",
-  pc: "Solo en tu PC",
+  red: "Tu PC",
   web: "Internet",
 };
+
+const { captacion, documentos, altas } = enTuPC;
 
 export const ZONAS: Zona[] = [
   {
@@ -57,31 +46,31 @@ export const ZONAS: Zona[] = [
       {
         id: "alta",
         nombre: "Dar de alta",
-        linea: "Nuevo restaurante y su puesta en marcha paso a paso.",
-        href: "/admin/onboarding-restaurante",
+        linea: "Nuevo restaurante: datos, servicios y audio. Te da el formulario para el dueño.",
+        href: `${altas}/#nuevo`,
         icono: "plus",
-        donde: "panel",
+        donde: "red",
       },
       {
-        id: "entrar",
+        id: "paneles",
         nombre: "Entrar en su panel",
-        linea: "Abre el panel de un restaurante como lo ve el dueño.",
-        href: "/admin/seleccionar-restaurante",
+        linea: "Elige un restaurante y entra en su panel.",
+        href: "/admin/paneles",
         icono: "door",
         donde: "panel",
       },
       {
         id: "webs",
         nombre: "Webs",
-        linea: "Estado y enlaces de la web de cada restaurante.",
+        linea: "La web de cada restaurante y cómo va.",
         href: "/admin/webs",
         icono: "globe",
         donde: "panel",
       },
       {
-        id: "control",
+        id: "juntos",
         nombre: "Todos juntos",
-        linea: "Reservas, clientes y actividad de todos a la vez.",
+        linea: "Servicios y cifras de todos de un vistazo.",
         href: "/admin/control",
         icono: "grid",
         donde: "panel",
@@ -96,24 +85,32 @@ export const ZONAS: Zona[] = [
         id: "captacion",
         nombre: "Captar restaurantes",
         linea: "Leads, mensajes por aprobar, llamadas y seguimiento.",
-        href: CAPTACION,
+        href: captacion,
         icono: "radar",
         donde: "red",
         grande: true,
         atajos: [
-          { nombre: "Por revisar", href: `${CAPTACION}/#revisar` },
-          { nombre: "Segundos intentos", href: `${CAPTACION}/#reintentos` },
-          { nombre: "Llamadas y fichas", href: `${CAPTACION}/#llamadas` },
-          { nombre: "Listas de WhatsApp", href: `${CAPTACION}/#listas` },
-          { nombre: "Email", href: `${CAPTACION}/#email` },
-          { nombre: "Clientes e informes", href: `${CAPTACION}/#clientes` },
+          { nombre: "Por revisar", href: `${captacion}/#revisar` },
+          { nombre: "Segundos intentos", href: `${captacion}/#reintentos` },
+          { nombre: "Llamadas y fichas", href: `${captacion}/#llamadas` },
+          { nombre: "Listas de WhatsApp", href: `${captacion}/#listas` },
+          { nombre: "Email", href: `${captacion}/#email` },
+          { nombre: "Clientes e informes", href: `${captacion}/#clientes` },
         ],
+      },
+      {
+        id: "llamadas",
+        nombre: "Llamadas agendadas",
+        linea: "Las llamadas que te han reservado en el calendario.",
+        href: "https://app.cal.com/bookings/upcoming",
+        icono: "phone",
+        donde: "web",
       },
       {
         id: "embudo",
         nombre: "Embudo",
         linea: "De encontrado a cliente: dónde se pierde cada uno.",
-        href: `${CAPTACION}/embudo`,
+        href: `${captacion}/embudo`,
         icono: "funnel",
         donde: "red",
       },
@@ -121,93 +118,9 @@ export const ZONAS: Zona[] = [
         id: "documentos",
         nombre: "Documentos",
         linea: "Fichas de llamada, informes y propuestas en PDF.",
-        href: DOCUMENTOS,
+        href: documentos,
         icono: "file",
         donde: "red",
-      },
-      {
-        id: "llamada",
-        nombre: "Reserva de llamadas",
-        linea: "Tu calendario público para que te reserven.",
-        href: "https://cal.com/gastrohelp/llamada",
-        icono: "phone",
-        donde: "web",
-      },
-    ],
-  },
-  {
-    id: "reputacion",
-    titulo: "Reputación",
-    accesos: [
-      {
-        id: "opiniones",
-        nombre: "Panel de reputación",
-        linea: "Opiniones, seguimiento y materiales QR por restaurante.",
-        href: "/opiniones-admin",
-        icono: "star",
-        donde: "panel",
-        grande: true,
-      },
-      {
-        id: "acceso-reputacion",
-        nombre: "Acceso de reputación",
-        linea: "La puerta de entrada que usan los dueños.",
-        href: "/reputacion/acceso",
-        icono: "key",
-        donde: "panel",
-      },
-    ],
-  },
-  {
-    id: "taller",
-    titulo: "Taller",
-    accesos: [
-      {
-        id: "inicio-pc",
-        nombre: "Pantalla de altas",
-        linea: "Fichas de clientes y enlace del formulario al dueño.",
-        href: "http://localhost:4400",
-        icono: "monitor",
-        donde: "pc",
-        grande: true,
-        atajos: [
-          { nombre: "Getares", href: "http://localhost:4500" },
-          { nombre: "Fogón Dominicano", href: "http://localhost:4501" },
-          { nombre: "Cantina de Esther", href: "http://localhost:4502" },
-        ],
-      },
-      {
-        id: "formulario",
-        nombre: "Formulario del dueño",
-        linea: "Lo que rellena cada restaurante al empezar.",
-        href: "https://gastrohelp-alta.vercel.app",
-        icono: "form",
-        donde: "web",
-      },
-      {
-        id: "herramientas",
-        nombre: "Herramientas",
-        linea: "Utilidades del panel: invitaciones, cartas, QR.",
-        href: "/admin/herramientas",
-        icono: "tools",
-        donde: "panel",
-      },
-      {
-        id: "qa",
-        nombre: "QA y consola",
-        linea: "Estado de QA con gh.cmd. Toca para copiar el comando.",
-        href: "#",
-        icono: "terminal",
-        donde: "pc",
-        copiar: ".\\gh.cmd qa status",
-      },
-      {
-        id: "ajustes",
-        nombre: "Ajustes",
-        linea: "Ocultos del admin, pantallas antiguas y salir.",
-        href: "/admin/ajustes",
-        icono: "settings",
-        donde: "panel",
       },
     ],
   },

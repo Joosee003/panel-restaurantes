@@ -8,18 +8,11 @@ import {
   FileText,
   Filter,
   Globe,
-  KeyRound,
   LayoutGrid,
-  Monitor,
-  NotebookPen,
   Phone,
   Plus,
   Radar,
-  Settings,
-  Star,
   Store,
-  Terminal,
-  Wrench,
   type LucideIcon,
 } from "lucide-react";
 import { supabase } from "@/app/(app)/lib/supabaseClient";
@@ -29,8 +22,7 @@ import "./inicio.css";
 
 const ICONOS: Record<string, LucideIcon> = {
   store: Store, plus: Plus, door: DoorOpen, globe: Globe, grid: LayoutGrid, radar: Radar,
-  funnel: Filter, file: FileText, phone: Phone, star: Star, key: KeyRound, monitor: Monitor,
-  form: NotebookPen, tools: Wrench, terminal: Terminal, settings: Settings,
+  funnel: Filter, file: FileText, phone: Phone,
 };
 
 const CLAVE_INTRO = "gh-inicio-intro";
@@ -113,7 +105,7 @@ function foco(e: PointerEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--y", `${e.clientY - b.top}px`);
 }
 
-function Tarjeta({ a, orden, vivo, avisar }: { a: Acceso; orden: number; vivo: Vivo; avisar: (t: string) => void }) {
+function Tarjeta({ a, orden, vivo }: { a: Acceso; orden: number; vivo: Vivo }) {
   const Icono = ICONOS[a.icono] ?? LayoutGrid;
   const externo = !a.href.startsWith("/");
   const cuerpo = (
@@ -141,18 +133,7 @@ function Tarjeta({ a, orden, vivo, avisar }: { a: Acceso; orden: number; vivo: V
 
   return (
     <div className={clase} style={estilo} onPointerMove={foco}>
-      {a.copiar ? (
-        <button
-          type="button"
-          className="ghi-area"
-          onClick={async () => {
-            try { await navigator.clipboard.writeText(a.copiar!); avisar("Comando copiado"); }
-            catch { avisar(a.copiar!); }
-          }}
-        >
-          {cuerpo}
-        </button>
-      ) : externo ? (
+      {externo ? (
         <a className="ghi-area" href={a.href} target="_blank" rel="noreferrer">{cuerpo}</a>
       ) : (
         <Link className="ghi-area" href={a.href}>{cuerpo}</Link>
@@ -176,18 +157,12 @@ function saludo() {
 export default function InicioCentral() {
   const { fase, saltar } = useIntro();
   const vivo = useVivo();
-  const [aviso, setAviso] = useState("");
   const [hola, setHola] = useState("Hola");
   const [hoy, setHoy] = useState("");
   useEffect(() => {
     setHola(saludo());
     setHoy(new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }));
   }, []);
-  useEffect(() => {
-    if (!aviso) return;
-    const t = window.setTimeout(() => setAviso(""), 2200);
-    return () => clearTimeout(t);
-  }, [aviso]);
 
   let orden = 0;
   return (
@@ -216,13 +191,12 @@ export default function InicioCentral() {
             <h2 id={`zona-${z.id}`}>{z.titulo}</h2>
             <div className="ghi-rejilla">
               {z.accesos.map((a) => (
-                <Tarjeta key={a.id} a={a} orden={orden++} vivo={vivo} avisar={setAviso} />
+                <Tarjeta key={a.id} a={a} orden={orden++} vivo={vivo} />
               ))}
             </div>
           </section>
         ))}
       </main>
-      <div className={`ghi-aviso${aviso ? " ver" : ""}`} role="status">{aviso}</div>
     </div>
   );
 }

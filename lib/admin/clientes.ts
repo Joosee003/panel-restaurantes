@@ -1,4 +1,5 @@
 import "server-only";
+import { enTuPC } from "./redPrivada";
 
 // Restaurantes que ve el admin de GastroHelp (pantalla principal de /admin).
 // Fuente: las fichas de cada cliente en GASTROHELP/clientes/<id>/ficha.json.
@@ -39,6 +40,8 @@ export type ClienteAdmin = {
   enlaces: { icono: string; nombre: string; url: string; local?: boolean }[];
   /** Nombre exacto en la plataforma (tabla restaurantes) para enlazar su panel, si lo tiene. */
   plataforma?: string;
+  /** Dónde se entra a su panel (lo que usa el dueño), si ya lo tiene. */
+  panel?: string;
   exito: {
     metricas: Metrica[];
     apartados: { icono: string; titulo: string; fotos: FotoFechada[] }[];
@@ -75,11 +78,12 @@ export const CLIENTES: ClienteAdmin[] = [
       { icono: "🔎", nombre: "SEO local", estado: "todo", nota: "Plan preparado. Empieza al publicar la web.", avance: 0.2 },
     ],
     enlaces: [
-      { icono: "🌐", nombre: "Web", url: "http://localhost:4500/", local: true },
-      { icono: "📅", nombre: "Reservas", url: "http://localhost:4500/reservar", local: true },
-      { icono: "🧾", nombre: "Panel", url: "http://localhost:4500/panel", local: true },
+      { icono: "🌐", nombre: "Web", url: enTuPC.restaurante(4500, "/"), local: true },
+      { icono: "📅", nombre: "Reservas", url: enTuPC.restaurante(4500, "/reservar"), local: true },
+      { icono: "🧾", nombre: "Panel", url: enTuPC.restaurante(4500, "/panel"), local: true },
       { icono: "📍", nombre: "Google Maps", url: "https://www.google.com/maps/search/?api=1&query=36.09945297241211%2C-5.446557521820068" },
     ],
+    panel: enTuPC.restaurante(4500, "/panel"),
     exito: {
       metricas: [
         { nombre: "Ficha en Google", antes: "No existía", fechaAntes: "28 nov", ahora: "Creada", fechaAhora: HOY, nota: "18 fotos subidas. Falta que Google la verifique con el vídeo" },
@@ -119,14 +123,15 @@ export const CLIENTES: ClienteAdmin[] = [
       { icono: "🔎", nombre: "SEO local", estado: "todo", nota: "Google, Maps y buscadores con IA.", avance: 0.15 },
     ],
     enlaces: [
-      { icono: "🌐", nombre: "Web", url: "http://localhost:4501/", local: true },
-      { icono: "📋", nombre: "Carta", url: "http://localhost:4501/carta", local: true },
-      { icono: "📅", nombre: "Reservas", url: "http://localhost:4501/reservar", local: true },
-      { icono: "🧾", nombre: "Panel", url: "http://localhost:4501/panel", local: true },
+      { icono: "🌐", nombre: "Web", url: enTuPC.restaurante(4501, "/"), local: true },
+      { icono: "📋", nombre: "Carta", url: enTuPC.restaurante(4501, "/carta"), local: true },
+      { icono: "📅", nombre: "Reservas", url: enTuPC.restaurante(4501, "/reservar"), local: true },
+      { icono: "🧾", nombre: "Panel", url: enTuPC.restaurante(4501, "/panel"), local: true },
       { icono: "📍", nombre: "Google Maps", url: "https://maps.app.goo.gl/KKdRCxiyEkkZ4K6f6" },
       { icono: "📸", nombre: "Instagram", url: "https://www.instagram.com/elfog.ondominicano/" },
       { icono: "🎵", nombre: "TikTok", url: "https://www.tiktok.com/@el.fogn.dominican0" },
     ],
+    panel: enTuPC.restaurante(4501, "/panel"),
     exito: {
       metricas: [
         { nombre: "Nota en Google", antes: "4,8", fechaAntes: "3 dic", ahora: "4,8", fechaAhora: HOY },
@@ -163,7 +168,7 @@ export const CLIENTES: ClienteAdmin[] = [
       { icono: "🌐", nombre: "Web", estado: "wait", nota: "Portada con concepto aprobado. Faltan sus fotos y su carta.", avance: 0.35 },
     ],
     enlaces: [
-      { icono: "🌐", nombre: "Web", url: "http://localhost:4502/", local: true },
+      { icono: "🌐", nombre: "Web", url: enTuPC.restaurante(4502, "/"), local: true },
       { icono: "📍", nombre: "Google Maps", url: "https://maps.app.goo.gl/Kj4xd36XALFG92zD6" },
     ],
     exito: {
@@ -228,18 +233,21 @@ export const CLIENTES: ClienteAdmin[] = [
     heroe: "https://hispanosgrill.com/wp-content/uploads/2024/12/hispanos-grill-vaca-03.jpg",
     letra: "H",
     estado: { tipo: "ok", texto: "Entregado" },
-    contratado: "Reseñas por WhatsApp",
+    contratado: "Reseñas y reputación",
     desde: "sep 2026",
     contacto: "",
     servicios: [
       { icono: "⭐", nombre: "Reseñas por WhatsApp", estado: "ok", nota: "Funcionando. Pide la opinión al cliente después de la visita.", avance: 1 },
+      { icono: "📊", nombre: "Panel de reputación", estado: "ok", nota: "Opiniones, seguimiento y materiales QR. Se abre desde «Entrar en su panel».", avance: 1 },
     ],
     enlaces: [
+      { icono: "📊", nombre: "Panel de reputación", url: "/opiniones-admin" },
       { icono: "🌐", nombre: "Su web", url: "https://hispanosgrill.com" },
       { icono: "📍", nombre: "Google Maps", url: "https://maps.app.goo.gl/7yQWWwVW6nxZz4NbA" },
       { icono: "📸", nombre: "Instagram", url: "https://www.instagram.com/hispanos_grill/" },
     ],
     plataforma: "Hispanos Grill",
+    panel: "/opiniones-admin",
     exito: {
       metricas: [
         { nombre: "Nota en Google", antes: "Sin medir", fechaAntes: "sep 2026", ahora: "4,1", fechaAhora: HOY },

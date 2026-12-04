@@ -3,13 +3,9 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  ClipboardList,
-  Globe,
   House,
-  LayoutDashboard,
   Loader2,
   LogOut,
-  Settings2,
   ShieldCheck,
   Store,
 } from "lucide-react";
@@ -111,6 +107,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   if (
     pathname === "/admin" ||
     pathname === "/admin/inicio" ||
+    pathname === "/admin/paneles" ||
+    pathname === "/admin/webs" ||
+    pathname === "/admin/control" ||
     pathname.startsWith("/admin/cliente/") ||
     pathname === "/admin/ajustes"
   ) {
@@ -149,26 +148,6 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                 activo: "/admin/restaurantes",
                 label: "Restaurantes",
                 icon: Store,
-              },
-              {
-                href: "/admin/webs",
-                label: "Webs",
-                icon: Globe,
-              },
-              {
-                href: "/admin/control",
-                label: "Todos juntos",
-                icon: LayoutDashboard,
-              },
-              {
-                href: "/admin/onboarding-restaurante",
-                label: "Puesta en marcha",
-                icon: ClipboardList,
-              },
-              {
-                href: "/admin/herramientas",
-                label: "Herramientas",
-                icon: Settings2,
               },
             ].map((item) => (
               <Link
