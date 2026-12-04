@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   ClipboardList,
   Globe,
+  House,
   LayoutDashboard,
   Loader2,
   LogOut,
@@ -109,6 +110,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   // Pantallas nuevas del admin: van a pantalla completa, con su propia barra.
   if (
     pathname === "/admin" ||
+    pathname === "/admin/inicio" ||
     pathname.startsWith("/admin/cliente/") ||
     pathname === "/admin/ajustes"
   ) {
@@ -137,6 +139,11 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           <p className="agency-nav-label">Tu espacio de trabajo</p>
           <div className="agency-nav-links">
             {[
+              {
+                href: "/admin/inicio",
+                label: "Inicio",
+                icon: House,
+              },
               {
                 href: "/admin",
                 activo: "/admin/restaurantes",

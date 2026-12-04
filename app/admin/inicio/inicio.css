@@ -1,0 +1,182 @@
+/* Inicio de GastroHelp: mapa de todo con un toque. Se apoya en admin-nuevo.css (.gha). */
+.ghi{
+  --azul:#1868F8; --azul-hondo:#001A94; --amarillo:#ffd23f;
+  --tarjeta:rgba(255,255,255,.035); --tarjeta2:rgba(255,255,255,.015);
+}
+.ghi ::selection{background:var(--azul);color:#fff}
+.ghi{scrollbar-color:rgba(24,104,248,.5) transparent}
+
+/* ---------- fondo con profundidad (quieto) ---------- */
+.ghi-fondo{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(70vmax 60vmax at -10% -20%,rgba(0,26,148,.55),transparent 60%),
+    radial-gradient(45vmax 40vmax at 110% 0%,rgba(24,104,248,.22),transparent 62%),
+    radial-gradient(60vmax 50vmax at 50% 120%,rgba(0,26,148,.3),transparent 60%),
+    #03050b}
+.ghi-fondo::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 10%,transparent 75%);
+          mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 10%,transparent 75%)}
+.ghi .barra,.ghi .ghi-main{position:relative;z-index:2}
+.ghi .barra{z-index:20}
+
+/* ---------- barra ---------- */
+@media (max-width:520px){
+  .ghi .marca-txt{display:none}
+  .ghi .barra{gap:10px;padding:12px 14px}
+  .ghi .barra nav a{padding:8px 12px;font-size:13px}
+  .ghi .marca .logo{width:58px;height:34px}
+}
+
+/* ---------- saludo ---------- */
+.ghi .ghi-main{max-width:1240px}
+.ghi-hola{margin:clamp(6px,2vw,20px) 0 clamp(30px,5vw,56px)}
+.ghi-hola h1{font-family:"GHBodoni",Georgia,serif;font-weight:500;font-size:clamp(44px,7.4vw,96px);line-height:.95;letter-spacing:-.025em;text-wrap:balance}
+.ghi-hola h1 em{font-style:italic;color:var(--azul)}
+.ghi-hola p{margin-top:12px;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+
+/* ---------- zonas ---------- */
+.ghi-zona{margin-top:clamp(40px,6vw,72px)}
+.ghi-zona:first-of-type{margin-top:0}
+.ghi-zona h2{display:flex;align-items:center;gap:16px;margin-bottom:18px;
+  font-family:"GHBodoni",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.01em}
+.ghi-zona h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+
+.ghi-rejilla{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto)}
+.ghi-tarjeta.mayor{grid-column:span 2;grid-row:span 2}
+.z-captacion .ghi-tarjeta:last-child{grid-column:span 2}
+.z-reputacion .ghi-tarjeta.mayor{grid-row:span 1}
+.z-reputacion .ghi-tarjeta:not(.mayor){grid-column:span 2}
+
+@media (max-width:1000px){
+  .ghi-rejilla,.z-reputacion .ghi-rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .z-reputacion .ghi-tarjeta:not(.mayor){grid-column:span 2}
+}
+
+/* ---------- tarjeta ---------- */
+.ghi-tarjeta{position:relative;isolation:isolate;display:flex;flex-direction:column;border-radius:var(--r);
+  border:1px solid var(--line2);background:linear-gradient(160deg,var(--tarjeta),var(--tarjeta2));
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 40px -28px rgba(0,0,0,.9);
+  transition:transform .5s var(--ease),border-color .4s,box-shadow .5s var(--ease),background .4s;
+  animation:ghi-sube .9s var(--ease) both;animation-delay:calc(var(--o) * 45ms + 120ms)}
+.ghi.tapado .ghi-tarjeta,.ghi.tapado .ghi-hola,.ghi.tapado .ghi-zona h2{animation-play-state:paused}
+.ghi-hola,.ghi-zona h2{animation:ghi-sube .9s var(--ease) both}
+@keyframes ghi-sube{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+.ghi-tarjeta.mayor{background:
+    radial-gradient(120% 90% at 0% 0%,rgba(24,104,248,.32),transparent 60%),
+    linear-gradient(160deg,rgba(0,26,148,.55),rgba(4,8,22,.9));
+  border-color:rgba(24,104,248,.4)}
+.ghi-area{position:relative;display:flex;flex-direction:column;flex:1;gap:16px;padding:20px;border-radius:inherit;text-align:left;width:100%;color:inherit;outline:none}
+.ghi-tarjeta.mayor .ghi-area{padding:clamp(22px,2.4vw,30px)}
+.ghi-luz{position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .4s;pointer-events:none;
+  background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(24,104,248,.28),transparent 70%)}
+.ghi-cabeza{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ghi-icono{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#cfe0ff;
+  background:rgba(24,104,248,.14);border:1px solid rgba(24,104,248,.3);transition:background .4s,color .4s,transform .5s var(--ease)}
+.ghi-tarjeta.mayor .ghi-icono{width:54px;height:54px;border-radius:17px;background:#fff;color:var(--azul-hondo);border-color:#fff}
+.ghi-donde{font-size:11px;font-weight:600;letter-spacing:.04em;padding:5px 10px;border-radius:99px;white-space:nowrap;border:1px solid var(--line2);color:var(--mut)}
+.ghi-donde.d-panel{color:#b9d0ff;border-color:rgba(24,104,248,.4);background:rgba(24,104,248,.1)}
+.ghi-donde.d-red{color:var(--amarillo);border-color:rgba(255,210,63,.4);background:rgba(255,210,63,.08)}
+.ghi-texto{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-right:30px}
+.ghi-nombre{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.ghi-tarjeta.mayor .ghi-nombre{font-family:"GHBodoni",Georgia,serif;font-weight:500;font-size:clamp(32px,3.4vw,46px);line-height:1;letter-spacing:-.02em}
+.ghi-linea{font-size:14px;line-height:1.45;color:var(--mut);max-width:46ch}
+.ghi-tarjeta.mayor .ghi-linea{font-size:15.5px;color:rgba(230,238,255,.78)}
+.ghi-vivo{display:flex;align-items:baseline;gap:10px}
+.ghi-vivo b{font-family:"GHBodoni",Georgia,serif;font-weight:500;font-size:clamp(56px,6vw,84px);line-height:.9;color:#fff;font-variant-numeric:tabular-nums}
+.ghi-vivo span{font-size:14px;color:rgba(230,238,255,.75)}
+.ghi-flecha{position:absolute;right:18px;bottom:18px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  color:var(--mut);border:1px solid var(--line2);transition:transform .5s var(--ease),background .4s,color .4s,border-color .4s}
+
+.ghi-atajos{display:flex;flex-wrap:wrap;gap:8px;padding:0 clamp(22px,2.4vw,30px) clamp(22px,2.4vw,30px)}
+.ghi-atajos a{font-size:13px;font-weight:600;padding:8px 13px;border-radius:99px;color:#e6eeff;
+  background:rgba(255,255,255,.06);border:1px solid var(--line2);transition:background .3s,border-color .3s,color .3s,transform .3s var(--ease)}
+.ghi-atajos a:hover{background:#fff;color:var(--azul-hondo);border-color:#fff;transform:translateY(-1px)}
+.ghi-atajos a:focus-visible{outline:2px solid var(--amarillo);outline-offset:2px}
+
+@media (hover:hover){
+  .ghi-tarjeta:hover{transform:translateY(-4px);border-color:rgba(24,104,248,.6);
+    box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 28px 60px -26px rgba(24,104,248,.55)}
+  .ghi-tarjeta:hover .ghi-luz{opacity:1}
+  .ghi-tarjeta:hover .ghi-icono{transform:scale(1.06)}
+  .ghi-tarjeta:not(.mayor):hover .ghi-icono{background:var(--azul);color:#fff;border-color:var(--azul)}
+  .ghi-tarjeta:hover .ghi-flecha{transform:translate(3px,-3px);background:var(--amarillo);color:#0a0f1a;border-color:var(--amarillo)}
+}
+.ghi-tarjeta:active{transform:scale(.985)}
+.ghi-area:focus-visible{box-shadow:0 0 0 2px var(--amarillo)}
+
+/* ---------- móvil: filas compactas, la grande sigue grande ---------- */
+@media (max-width:640px){
+  .ghi-rejilla,.z-reputacion .ghi-rejilla{grid-template-columns:1fr;grid-auto-rows:auto;gap:10px}
+  .ghi-tarjeta.mayor,.z-reputacion .ghi-tarjeta:not(.mayor){grid-column:auto;grid-row:auto}
+  .ghi-tarjeta:not(.mayor) .ghi-area{flex-direction:row;align-items:center;gap:14px;padding:14px 16px}
+  .ghi-tarjeta:not(.mayor) .ghi-cabeza{flex:none}
+  .ghi-tarjeta:not(.mayor) .ghi-donde{display:none}
+  .ghi-tarjeta:not(.mayor) .ghi-texto{margin:0;gap:3px;padding-right:34px}
+  .ghi-tarjeta:not(.mayor) .ghi-nombre{font-size:17px}
+  .ghi-tarjeta:not(.mayor) .ghi-linea{font-size:13.5px}
+  .ghi-tarjeta:not(.mayor) .ghi-flecha{top:50%;bottom:auto;right:14px;transform:translateY(-50%);border:0}
+  .ghi-tarjeta.mayor .ghi-area{min-height:220px}
+  .ghi-zona h2{margin-bottom:14px}
+}
+
+/* ---------- aviso ---------- */
+.ghi-aviso{position:fixed;left:50%;bottom:22px;z-index:40;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  padding:10px 16px;border-radius:99px;background:#fff;color:#0a0f1a;font-size:14px;font-weight:600;
+  box-shadow:0 14px 34px -12px rgba(0,0,0,.6);transition:opacity .3s,transform .4s var(--ease)}
+.ghi-aviso.ver{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- entrada de marca ---------- */
+.ghi-intro{position:fixed;inset:0;z-index:100;cursor:pointer;overflow:hidden}
+.ghi-puerta{position:absolute;left:0;right:0;height:50.5%;background:#02040c;transition:transform .75s cubic-bezier(.76,0,.24,1)}
+.ghi-puerta.arriba{top:0;background:radial-gradient(90% 120% at 50% 100%,#001A94 0%,#020617 55%,#02040c 100%)}
+.ghi-puerta.abajo{bottom:0;background:radial-gradient(90% 120% at 50% 0%,#001A94 0%,#020617 55%,#02040c 100%)}
+.ghi-intro-luz{position:absolute;left:50%;top:50%;width:80vmax;height:80vmax;border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;
+  background:radial-gradient(circle,rgba(24,104,248,.55),rgba(0,26,148,.25) 35%,transparent 65%);pointer-events:none}
+.ghi-intro-marca{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:18px;pointer-events:none}
+.ghi-intro-placa{display:grid;place-items:center;width:132px;height:76px;border-radius:20px;background:#fff;overflow:hidden;opacity:0;
+  clip-path:inset(50% 50% 50% 50% round 20px);box-shadow:0 20px 60px -10px rgba(24,104,248,.8)}
+.ghi-intro-placa img{width:100%;height:100%;object-fit:contain}
+.ghi-intro-nombre{display:flex;font-family:"GHHanken",system-ui,sans-serif;font-weight:700;font-size:clamp(30px,6vw,46px);letter-spacing:-.02em;color:#fff}
+.ghi-intro-nombre span{display:inline-block;opacity:0;transform:translateY(60%);filter:blur(8px)}
+.ghi-intro-linea{width:min(260px,60vw);height:2px;border-radius:2px;transform:scaleX(0);
+  background:linear-gradient(90deg,transparent,#001A94,#1868F8 70%,#ffd23f)}
+.ghi-intro-saltar{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(230,238,255,.5);opacity:0}
+
+.f-monta .ghi-intro-luz{animation:ghi-luz 1.6s cubic-bezier(.16,1,.3,1) forwards}
+.f-monta .ghi-intro-placa{animation:ghi-placa .9s cubic-bezier(.16,1,.3,1) .1s forwards}
+.f-monta .ghi-intro-nombre span{animation:ghi-letra .7s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.45s + var(--i) * 45ms)}
+.f-monta .ghi-intro-linea{animation:ghi-linea .9s cubic-bezier(.65,0,.35,1) .7s forwards}
+.f-monta .ghi-intro-saltar{animation:ghi-aparece .4s ease .8s forwards}
+@keyframes ghi-luz{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes ghi-placa{0%{opacity:1;clip-path:inset(50% 50% 50% 50% round 20px);transform:scale(.7) rotate(-6deg)}100%{opacity:1;clip-path:inset(0 0 0 0 round 20px);transform:none}}
+@keyframes ghi-letra{to{opacity:1;transform:none;filter:none}}
+@keyframes ghi-linea{to{transform:scaleX(1)}}
+@keyframes ghi-aparece{to{opacity:1}}
+
+.f-abre .ghi-puerta.arriba{transform:translateY(-101%)}
+.f-abre .ghi-puerta.abajo{transform:translateY(101%)}
+.f-abre .ghi-intro-placa{opacity:1;clip-path:none}
+.f-abre .ghi-intro-nombre span{opacity:1;transform:none;filter:none}
+.f-abre .ghi-intro-linea{transform:scaleX(1)}
+.f-abre .ghi-intro-luz{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.f-abre .ghi-intro-marca,.f-abre .ghi-intro-luz,.f-abre .ghi-intro-saltar{transition:opacity .45s ease,transform .6s cubic-bezier(.76,0,.24,1),filter .45s;opacity:0;filter:blur(10px)}
+.f-abre .ghi-intro-marca{transform:translate(-50%,-50%) scale(1.18)}
+.f-abre{pointer-events:none}
+
+/* El panel espera detrás y se asienta al abrirse */
+.ghi .ghi-main{transition:transform .9s var(--ease)}
+.ghi.tapado .ghi-main{transform:scale(.97)}
+
+@media (prefers-reduced-motion:reduce){
+  .ghi-intro{display:none}
+  .ghi-tarjeta,.ghi-hola,.ghi-zona h2{animation:none}
+  .ghi .ghi-main,.ghi.tapado .ghi-main{transform:none;transition:none}
+  .ghi-tarjeta{transition:border-color .3s,background .3s}
+  .ghi-tarjeta:hover{transform:none}
+}
+.ghi-hola p::first-letter{text-transform:uppercase}
+.f-abre .ghi-intro-luz{transition:opacity .2s ease;filter:none}
+

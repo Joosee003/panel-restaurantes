@@ -317,9 +317,10 @@ export default function AdminNuevo({ vista }: { vista: Vista }) {
       <header className="barra">
         <Link className="marca" href="/admin">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <span className="logo"><img src="/brand/gastrohelp-logo-ancho.png" alt="" /></span> GastroHelp <small>admin</small>
+          <span className="logo"><img src="/brand/gastrohelp-logo-ancho.png" alt="" /></span> <span className="marca-txt">GastroHelp <small>admin</small></span>
         </Link>
         <nav>
+          <Link href="/admin/inicio">Inicio</Link>
           <Link href="/admin" className={vista.tipo !== "ajustes" ? "on" : ""}>Restaurantes</Link>
           <Link href="/admin/ajustes" className={vista.tipo === "ajustes" ? "on" : ""}>Ajustes</Link>
         </nav>

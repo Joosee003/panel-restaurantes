@@ -221,3 +221,5 @@
 /* Fondo limpio de marca (sin animación) */
 .gha .fondo-fijo{position:fixed;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(ellipse 80% 55% at 50% -12%,rgba(47,107,255,.22),transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(47,107,255,.08),transparent 70%),var(--ink)}
+
+@media (max-width:520px){.gha .marca-txt{display:none}.gha .barra nav a{padding:8px 12px;font-size:13px}}
