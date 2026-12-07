@@ -78,6 +78,15 @@ export default function PantallaPC({ app, pantalla, titulo }: { app: App; pantal
       .catch((e: Error) => setError(e.message));
   }, [app, pantalla, verPC]);
 
+  // El contenido se pone cuando el marco ya está en la página: si va como atributo desde el
+  // principio, algunos navegadores dejan el marco en blanco en la primera carga.
+  useEffect(() => {
+    const f = marco.current;
+    if (!f || html === null) return;
+    const t = window.setTimeout(() => { f.srcdoc = html; }, 0);
+    return () => window.clearTimeout(t);
+  }, [html]);
+
   const abrir = useCallback(async (ruta: string, cuerpo?: unknown) => {
     setAviso("Abriendo…");
     let doc = ruta.replace(/^\//, "");
@@ -152,7 +161,7 @@ export default function PantallaPC({ app, pantalla, titulo }: { app: App; pantal
       ) : html === null ? (
         <div className="ghpc-vacio">Cargando…</div>
       ) : (
-        <iframe ref={marco} className="ghpc-marco" title={titulo} sandbox={SANDBOX} srcDoc={html} />
+        <iframe ref={marco} className="ghpc-marco" title={titulo} sandbox={SANDBOX} />
       )}
       {visor && (
         <div className="ghpc-visor" role="dialog" aria-label={visor.nombre}>
