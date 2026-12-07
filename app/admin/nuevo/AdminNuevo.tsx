@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/app/(app)/lib/supabaseClient";
 import type { ClienteAdmin, EstadoServicio } from "@/lib/admin/clientes";
-import { enTuPC } from "@/lib/admin/redPrivada";
 import "./admin-nuevo.css";
 
 type Datos = { clientes: ClienteAdmin[]; ocultos: string[] };
@@ -78,7 +77,7 @@ function Inicio({ clientes }: { clientes: ClienteAdmin[] }) {
       <div className="titulo">
         <h1>Tus<br /><em>restaurantes</em></h1>
         <div className="resumen">
-          <a className="alta" href={`${enTuPC.altas}/#nuevo`} target="_blank" rel="noreferrer"><b>+</b><span>Dar de alta</span></a>
+          <Link className="alta" href="/admin/alta#nuevo"><b>+</b><span>Dar de alta</span></Link>
           <div><b>{clientes.length}</b><span>clientes</span></div>
           <div><b>{enMarcha}</b><span>en marcha</span></div>
           <div><b>{listos}</b><span>entregados</span></div>

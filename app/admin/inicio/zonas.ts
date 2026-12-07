@@ -1,5 +1,4 @@
 // Mapa del Inicio de GastroHelp: cada zona y sus accesos.
-import { enTuPC } from "@/lib/admin/redPrivada";
 
 export type Donde = "panel" | "red" | "web";
 
@@ -26,7 +25,7 @@ export const DONDE: Record<Donde, string> = {
   web: "Internet",
 };
 
-const { captacion, documentos, altas } = enTuPC;
+const captacion = "/admin/captacion";
 
 export const ZONAS: Zona[] = [
   {
@@ -47,9 +46,9 @@ export const ZONAS: Zona[] = [
         id: "alta",
         nombre: "Dar de alta",
         linea: "Nuevo restaurante: datos, servicios y audio. Te da el formulario para el dueño.",
-        href: `${altas}/#nuevo`,
+        href: "/admin/alta#nuevo",
         icono: "plus",
-        donde: "red",
+        donde: "panel",
       },
       {
         id: "paneles",
@@ -87,15 +86,15 @@ export const ZONAS: Zona[] = [
         linea: "Leads, mensajes por aprobar, llamadas y seguimiento.",
         href: captacion,
         icono: "radar",
-        donde: "red",
+        donde: "panel",
         grande: true,
         atajos: [
-          { nombre: "Por revisar", href: `${captacion}/#revisar` },
-          { nombre: "Segundos intentos", href: `${captacion}/#reintentos` },
-          { nombre: "Llamadas y fichas", href: `${captacion}/#llamadas` },
-          { nombre: "Listas de WhatsApp", href: `${captacion}/#listas` },
-          { nombre: "Email", href: `${captacion}/#email` },
-          { nombre: "Clientes e informes", href: `${captacion}/#clientes` },
+          { nombre: "Por revisar", href: `${captacion}#revisar` },
+          { nombre: "Segundos intentos", href: `${captacion}#reintentos` },
+          { nombre: "Llamadas y fichas", href: `${captacion}#llamadas` },
+          { nombre: "Listas de WhatsApp", href: `${captacion}#listas` },
+          { nombre: "Email", href: `${captacion}#email` },
+          { nombre: "Clientes e informes", href: `${captacion}#clientes` },
         ],
       },
       {
@@ -112,15 +111,15 @@ export const ZONAS: Zona[] = [
         linea: "De encontrado a cliente: dónde se pierde cada uno.",
         href: `${captacion}/embudo`,
         icono: "funnel",
-        donde: "red",
+        donde: "panel",
       },
       {
         id: "documentos",
         nombre: "Documentos",
         linea: "Fichas de llamada, informes y propuestas en PDF.",
-        href: documentos,
+        href: "/admin/documentos",
         icono: "file",
-        donde: "red",
+        donde: "panel",
       },
     ],
   },

@@ -110,6 +110,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     pathname === "/admin/paneles" ||
     pathname === "/admin/webs" ||
     pathname === "/admin/control" ||
+    pathname.startsWith("/admin/captacion") ||
+    pathname === "/admin/alta" ||
+    pathname === "/admin/documentos" ||
     pathname.startsWith("/admin/cliente/") ||
     pathname === "/admin/ajustes"
   ) {

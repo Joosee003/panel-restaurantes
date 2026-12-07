@@ -140,9 +140,13 @@ function Tarjeta({ a, orden, vivo }: { a: Acceso; orden: number; vivo: Vivo }) {
       )}
       {a.atajos && (
         <span className="ghi-atajos">
-          {a.atajos.map((s) => (
-            <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.nombre}</a>
-          ))}
+          {a.atajos.map((s) =>
+            s.href.startsWith("/") ? (
+              <Link key={s.href} href={s.href}>{s.nombre}</Link>
+            ) : (
+              <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.nombre}</a>
+            ),
+          )}
         </span>
       )}
     </div>
