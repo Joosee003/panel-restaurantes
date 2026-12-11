@@ -29,6 +29,27 @@ const captacion = "/admin/captacion";
 
 export const ZONAS: Zona[] = [
   {
+    id: "control",
+    titulo: "Control",
+    accesos: [
+      {
+        id: "control",
+        nombre: "Todo lo que hay",
+        linea: "Lo de hoy, dónde está cada cosa y todo lo que hemos hecho.",
+        href: "/admin/mapa",
+        icono: "compass",
+        donde: "panel",
+        grande: true,
+        atajos: [
+          { nombre: "Hoy", href: "/admin/mapa#hoy" },
+          { nombre: "Mapa", href: "/admin/mapa#mapa" },
+          { nombre: "Diario", href: "/admin/mapa#diario" },
+          { nombre: "Mejoras", href: "/admin/mapa#mejoras" },
+        ],
+      },
+    ],
+  },
+  {
     id: "clientes",
     titulo: "Clientes",
     accesos: [

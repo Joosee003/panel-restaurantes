@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   DoorOpen,
   FileText,
+  Compass,
   Filter,
   Globe,
   LayoutGrid,
@@ -22,7 +23,7 @@ import "./inicio.css";
 
 const ICONOS: Record<string, LucideIcon> = {
   store: Store, plus: Plus, door: DoorOpen, globe: Globe, grid: LayoutGrid, radar: Radar,
-  funnel: Filter, file: FileText, phone: Phone,
+  funnel: Filter, file: FileText, phone: Phone, compass: Compass,
 };
 
 const CLAVE_INTRO = "gh-inicio-intro";
