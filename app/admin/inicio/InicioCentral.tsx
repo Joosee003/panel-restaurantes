@@ -17,6 +17,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { supabase } from "@/app/(app)/lib/supabaseClient";
+import Ingresos from "./Ingresos";
 import { DONDE, ZONAS, type Acceso } from "./zonas";
 import "../nuevo/admin-nuevo.css";
 import "./inicio.css";
@@ -187,6 +188,7 @@ export default function InicioCentral() {
         </nav>
       </header>
       <main className="gha-main ghi-main">
+        <Ingresos />
         <div className="ghi-hola">
           <h1>{hola}, <em>José</em></h1>
           <p>{hoy}</p>
